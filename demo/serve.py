@@ -238,9 +238,7 @@ def _prep_jpeg_b64(img_bytes: bytes) -> str:
 
 def _gemini_caption(img_bytes: bytes) -> dict:
     b64 = _prep_jpeg_b64(img_bytes)
-    model = STATE["model_name"]
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={os.environ['GEMINI_API_KEY']}"
-    payload = {
+    payload_bytes = json.dumps({
         "contents": [{
             "parts": [
                 {"text": CAPTION_PROMPT},
@@ -248,20 +246,38 @@ def _gemini_caption(img_bytes: bytes) -> dict:
             ]
         }],
         "generationConfig": {"responseMimeType": "application/json", "maxOutputTokens": 250},
-    }
-    req = urllib.request.Request(
-        url,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
+    }).encode("utf-8")
+
+    candidates = list(dict.fromkeys([
+        STATE["model_name"],
+        "gemini-2.5-flash-lite",
+        "gemini-2.5-flash",
+        "gemini-2.0-flash",
+    ]))
+    last_code, last_err = 503, "Gemini API unavailable"
     t = time.time()
-    try:
-        with urllib.request.urlopen(req, timeout=45) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-    except urllib.error.HTTPError as e:
-        err_body = e.read().decode("utf-8", errors="replace")[:300]
-        raise HTTPException(e.code, f"Gemini API error: {err_body}")
+    for i, model in enumerate(candidates):
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={os.environ['GEMINI_API_KEY']}"
+        req = urllib.request.Request(
+            url,
+            data=payload_bytes,
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=45) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            break
+        except urllib.error.HTTPError as e:
+            last_code = e.code
+            last_err = e.read().decode("utf-8", errors="replace")[:300]
+            if e.code in (404, 429, 503) and i < len(candidates) - 1:
+                time.sleep(0.6)
+                continue
+            raise HTTPException(last_code, f"Gemini API error: {last_err}")
+    else:
+        raise HTTPException(last_code, f"Gemini API error: {last_err}")
+
     ms = round(1000 * (time.time() - t), 1)
     text = data["candidates"][0]["content"]["parts"][0]["text"]
     parsed = json.loads(text)
