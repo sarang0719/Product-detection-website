@@ -1,0 +1,13 @@
+[project]
+name = "vinvl-dinov2-captioning"
+version = "0.1.0"
+requires-python = ">=3.9"
+dependencies = [
+    "fastapi>=0.95",
+    "uvicorn>=0.20",
+    "python-multipart",
+    "pillow",
+]
+
+[tool.vercel]
+entrypoint = "demo.serve:app"

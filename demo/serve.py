@@ -37,7 +37,11 @@ import time
 import urllib.error
 import urllib.request
 
-import torch
+try:
+    import torch
+except ImportError:
+    torch = None
+
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
@@ -62,7 +66,7 @@ def _load_dotenv():
 
 _load_dotenv()
 
-DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
+DEVICE = "cuda" if (torch and torch.cuda.is_available()) else "cpu"
 GEN = dict(max_length=20, num_beams=5, temperature=1.0, top_k=0, top_p=1.0,
            repetition_penalty=1.0, length_penalty=1.0, num_return_sequences=1, num_keep_best=1)
 
@@ -96,7 +100,9 @@ def startup():
             STATE["model_name"] = os.environ.get("OPENAI_VISION_MODEL", "gpt-4o-mini")
             print(f"demo ready in OpenAI Vision mode ({STATE['model_name']}) in {time.time() - t:.1f}s")
             return
-        raise RuntimeError("Set BASELINE_CKPT & HYBRID_CKPT, GEMINI_API_KEY, or OPENAI_API_KEY")
+        STATE["mode"] = "offline"
+        print("demo ready in offline mode (set GEMINI_API_KEY or checkpoints to enable captioning)")
+        return
 
     from oscar.run_captioning import CaptionTSVDataset
     from transformers.pytorch_transformers import BertTokenizer
@@ -130,7 +136,7 @@ def _norm(k):
     return DinoStore._norm(k)
 
 
-@torch.no_grad()
+@(torch.no_grad() if torch else (lambda fn: fn))
 def generate(model: HybridCaptioner, example, dino_cls, dino_patches):
     tok = STATE["tok"]
     input_ids, attn, seg, img_feat, masked_pos = [t.unsqueeze(0).to(DEVICE) for t in example]
@@ -167,6 +173,8 @@ def site():
 @app.get("/health")
 def health():
     mode = STATE.get("mode")
+    if mode == "offline":
+        return {"ok": False, "device": "offline", "fusion_mode": None}
     if mode in ("gemini", "openai"):
         return {"ok": True, "device": f"{mode}-api", "fusion_mode": STATE.get("model_name")}
     return {"ok": bool(STATE), "device": DEVICE,
@@ -183,7 +191,7 @@ def results():
 
 @app.get("/examples")
 def examples(n: int = 12):
-    if STATE.get("mode") in ("gemini", "openai"):
+    if STATE.get("mode") in ("gemini", "openai", "offline"):
         return []
     keys = random.sample(list(STATE["key2idx"]), min(n, len(STATE["key2idx"])))
     return [{"key": k, "image": f"/image/{k}"} for k in keys]
@@ -310,6 +318,8 @@ def _openai_caption(img_bytes: bytes) -> dict:
 @app.post("/caption/upload")
 async def caption_upload(file: UploadFile = File(...)):
     raw = await file.read()
+    if STATE.get("mode") == "offline":
+        raise HTTPException(503, "Model server offline: set GEMINI_API_KEY in environment variables.")
     if STATE.get("mode") == "gemini":
         return _gemini_caption(raw)
     if STATE.get("mode") == "openai":
