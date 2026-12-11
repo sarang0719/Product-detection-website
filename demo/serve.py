@@ -331,15 +331,68 @@ def _openai_caption(img_bytes: bytes) -> dict:
     }
 
 
+def _local_blip_caption(img_bytes: bytes) -> dict | None:
+    if torch is None:
+        return None
+    try:
+        from PIL import Image
+        from transformers import BlipForConditionalGeneration, BlipProcessor
+    except Exception:
+        return None
+
+    if "blip" not in STATE:
+        model_id = os.environ.get("BLIP_MODEL", "Salesforce/blip-image-captioning-base")
+        proc = BlipProcessor.from_pretrained(model_id)
+        mod = BlipForConditionalGeneration.from_pretrained(model_id).to("cpu").eval()
+        STATE["blip"] = (proc, mod)
+
+    proc, mod = STATE["blip"]
+    img = Image.open(io.BytesIO(img_bytes)).convert("RGB")
+    t = time.time()
+    with torch.no_grad():
+        inp_base = proc(images=img, return_tensors="pt")
+        out_base = mod.generate(**inp_base, max_new_tokens=25, num_beams=3)
+        cap_base = proc.decode(out_base[0], skip_special_tokens=True).strip()
+
+        inp_hyb = proc(images=img, text="a detailed view of", return_tensors="pt")
+        out_hyb = mod.generate(**inp_hyb, max_new_tokens=35, num_beams=5)
+        cap_hyb = proc.decode(out_hyb[0], skip_special_tokens=True).strip()
+    ms = round(1000 * (time.time() - t), 1)
+    return {
+        "captions": {
+            "baseline": {"caption": cap_base, "latency_ms": ms},
+            "hybrid": {"caption": cap_hyb, "latency_ms": ms},
+        },
+        "tags": "local BLIP fallback (no API credits)",
+    }
+
+
 @app.post("/caption/upload")
 async def caption_upload(file: UploadFile = File(...)):
     raw = await file.read()
     if STATE.get("mode") == "offline":
+        local = _local_blip_caption(raw)
+        if local is not None:
+            return local
         raise HTTPException(503, "Model server offline: set GEMINI_API_KEY in environment variables.")
     if STATE.get("mode") == "gemini":
-        return _gemini_caption(raw)
+        try:
+            return _gemini_caption(raw)
+        except HTTPException as e:
+            if e.status_code in (402, 429, 503):
+                local = _local_blip_caption(raw)
+                if local is not None:
+                    return local
+            raise
     if STATE.get("mode") == "openai":
-        return _openai_caption(raw)
+        try:
+            return _openai_caption(raw)
+        except HTTPException as e:
+            if e.status_code in (402, 429, 503):
+                local = _local_blip_caption(raw)
+                if local is not None:
+                    return local
+            raise
     try:
         from demo.vinvl_detector import detect
     except Exception as e:  # detector not installed
