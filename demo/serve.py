@@ -368,8 +368,8 @@ def _local_blip_caption(img_bytes: bytes) -> dict | None:
 
 
 @app.post("/caption/upload")
-async def caption_upload(file: UploadFile = File(...)):
-    raw = await file.read()
+def caption_upload(file: UploadFile = File(...)):
+    raw = file.file.read()
     if STATE.get("mode") == "offline":
         local = _local_blip_caption(raw)
         if local is not None:
