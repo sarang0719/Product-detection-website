@@ -1,0 +1,9 @@
+{
+  "paper": {
+    "vinvl_base_xe":     {"BLEU-4": 38.2, "METEOR": 30.3, "ROUGE-L": null, "CIDEr": 129.3, "SPICE": 23.6},
+    "vinvl_base_cider":  {"BLEU-4": 40.9, "METEOR": 30.9, "ROUGE-L": null, "CIDEr": 140.4, "SPICE": 25.1},
+    "vinvl_large_xe":    {"BLEU-4": 38.5, "METEOR": 30.4, "ROUGE-L": null, "CIDEr": 130.8, "SPICE": 23.4},
+    "vinvl_large_cider": {"BLEU-4": 41.0, "METEOR": 31.1, "ROUGE-L": null, "CIDEr": 140.9, "SPICE": 25.2}
+  },
+  "runs": {}
+}

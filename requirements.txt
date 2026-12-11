@@ -1,0 +1,9 @@
+# Oscar's own environment first (see its INSTALL.md): python 3.7, torch 1.7 + CUDA, apex.
+# Then add:
+h5py>=3.1
+pillow
+torchvision
+pycocoevalcap>=1.2      # needs Java 8+ for METEOR and SPICE
+fastapi>=0.95           # demo only
+uvicorn>=0.20           # demo only
+python-multipart        # demo only (uploads)
