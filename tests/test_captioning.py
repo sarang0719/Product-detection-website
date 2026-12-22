@@ -8,6 +8,7 @@ import torch
 from demo.vinvl_detector import pack_regions
 from hybrid.fusion import FUSION_MODES, HybridCaptioner, HybridFusion
 from scripts.evaluate import load_preds, score
+from scripts.coco_resume import run_batches
 from scripts.local_experiment import score as local_score
 from scripts.run_oscar import integrate
 
@@ -79,6 +80,28 @@ class Captioning(unittest.TestCase):
         self.assertEqual(code.count('add_dino_inputs('), 3)
         with self.assertRaises(RuntimeError):
             integrate(code)
+
+    def test_evaluation_resumes_after_a_failed_batch(self):
+        rows = [{'id': i} for i in range(5)]
+        calls = []
+
+        def evaluate(batch):
+            calls.append([row['id'] for row in batch])
+            if len(calls) == 2:
+                raise RuntimeError('Interrupted')
+            return len(batch), 2 * len(batch), ['caption'] * len(batch)
+
+        with tempfile.TemporaryDirectory() as d:
+            checkpoint = Path(d) / 'resume.json'
+            with self.assertRaisesRegex(RuntimeError, 'Interrupted'):
+                run_batches(rows, 'first', checkpoint, evaluate, batch_size=2)
+            result = run_batches(rows, 'first', checkpoint, evaluate, batch_size=2)
+            self.assertEqual(calls, [[0, 1], [2, 3], [2, 3], [4]])
+            self.assertEqual(result['correct'], 5)
+            self.assertEqual(result['total'], 10)
+            self.assertEqual([row['image_id'] for row in result['predictions']], list(range(5)))
+            run_batches(rows, 'different', checkpoint, evaluate, batch_size=2)
+            self.assertEqual(calls[-3:], [[0, 1], [2, 3], [4]])
 
     def test_report(self):
         rows = json.loads(Path('results/captions.json').read_text())

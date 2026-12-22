@@ -13,6 +13,7 @@ from torch.utils.data import default_collate
 
 from hybrid.fusion import HybridCaptioner, HybridFusion
 from scripts.coco_images import ROOT
+from scripts.coco_resume import evaluation_key, run_batches, write_json
 
 sys.path[:0] = [str(Path('data/oscar_deps').resolve()), str(Path('Oscar').resolve())]
 from oscar.run_captioning import BertConfig, BertForImageCaptioning, BertTokenizer, CaptionTensorizer
@@ -209,18 +210,25 @@ def main():
         return
     if DEVICE == 'mps':
         batch_beam_transfers()
-    model = build_model(args.mode, OUT/args.mode).eval()
-    correct, total = next_word_counts(model, tok, rows, features)
-    print(args.mode, 'correct next tokens', correct, '/', total, flush=True)
-    predictions = []
-    for batch in chunks(rows, 4):
-        captions = generate(model, tok, [features(r['id']) for r in batch])
-        predictions.extend(dict(image_id=r['id'], caption=c) for r,c in zip(batch,captions))
-        if len(predictions) % 32 == 0 or len(predictions) == len(rows):
-            print(args.mode, 'decoded', len(predictions), '/', len(rows), flush=True)
-    RESULTS.mkdir(parents=True,exist_ok=True)
-    (RESULTS/f'{args.mode}.json').write_text(json.dumps(dict(correct=correct,total=total,predictions=predictions),indent=2))
-    print(args.mode, correct, total, predictions[:2])
+    checkpoint = OUT / args.mode
+    files = [checkpoint / 'pytorch_model.bin', checkpoint / 'config.json', BASE / 'vocab.txt']
+    if args.mode != 'none':
+        files.append(checkpoint / 'hybrid_fusion.pt')
+    key = evaluation_key(rows, files)
+    model = build_model(args.mode, checkpoint).eval()
+
+    def evaluate_batch(batch):
+        correct, total = next_word_counts(model, tok, batch, features)
+        captions = []
+        for group in chunks(batch, 4):
+            captions.extend(generate(model, tok, [features(row['id']) for row in group]))
+        return correct, total, captions
+
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    report = run_batches(rows, key, RESULTS / f'{args.mode}.resume.json', evaluate_batch)
+    write_json(RESULTS / f'{args.mode}.json', report)
+    print(args.mode, report['correct'], report['total'], report['predictions'][:2])
+
 
 
 if __name__ == '__main__':

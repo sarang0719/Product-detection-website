@@ -15,6 +15,7 @@ from pycocoevalcap.spice.spice import Spice
 from pycocoevalcap.tokenizer.ptbtokenizer import PTBTokenizer
 
 from scripts.coco_images import ROOT
+from scripts.coco_resume import write_json
 
 RESULTS = Path(os.getenv('VINVL_COCO_RESULTS', 'results/vinvl_coco'))
 OUT = Path(os.getenv('VINVL_COCO_OUTPUT', 'output/vinvl_coco'))
@@ -39,8 +40,14 @@ def report(spice, full=False):
     runs = {}
     examples = {key: {'image_id': key, 'references': [entry['caption'] for entry in rows]}
                 for key, rows in references.items()}
+    expected_tokens = None
     for mode in NAMES:
         run = read(RESULTS/f'{mode}.json')
+        if not 0 <= run['correct'] <= run['total'] or not run['total']:
+            raise ValueError(f'Invalid token counts for {mode}')
+        if expected_tokens is not None and run['total'] != expected_tokens:
+            raise ValueError('Both models must be scored on the same number of target tokens')
+        expected_tokens = run['total']
         captions = {p['image_id']: [{'caption': p['caption']}] for p in run['predictions']}
         if captions.keys() != references.keys() or len(run['predictions']) != len(references):
             raise ValueError(f'Prediction coverage mismatch for {mode}')
@@ -73,9 +80,10 @@ def report(spice, full=False):
                        'detector': 'https://huggingface.co/michelecafagna26/vinvl_vg_x152c4',
                        'dino': 'https://huggingface.co/facebook/dinov2-base',
                    }, runs=runs)
-    (RESULTS/'scores.json').write_text(json.dumps(summary, indent=2)+'\n')
-    (RESULTS/'captions.json').write_text(json.dumps(list(examples.values()), indent=2)+'\n')
+    write_json(RESULTS / 'captions.json', list(examples.values()))
     plot(summary)
+    write_json(RESULTS / 'scores.json', summary)
+
 
 
 def plot(summary):
@@ -111,7 +119,9 @@ def plot(summary):
         ax.set_xlabel('Epoch')
         ax.spines[['top','right']].set_visible(False)
     fig.text(.055,.043,'Accuracy uses a human prefix and WordPiece targets. Caption metrics use all human references and are scaled by 100.',size=10)
-    fig.savefig(RESULTS/'comparison.png',dpi=180)
+    temporary = RESULTS / 'comparison.png.part'
+    fig.savefig(temporary, format='png', dpi=180)
+    temporary.replace(RESULTS / 'comparison.png')
     plt.close(fig)
 
 

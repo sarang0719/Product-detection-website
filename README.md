@@ -27,9 +27,10 @@ pretraining checkpoint needs a separate experiment.
 
 `scripts/run_full_coco.sh` uses all 113,287 Karpathy training images
 (including restval) and requires all 5,000 test images before publishing
-the report. Each training shard holds at most 512 images and is removed
-after both models train on it. The rolling checkpoint saves both
-optimizers and can resume after the last committed shard. This recipe
+the report. Each training shard holds at most 512 images. Downloads and extracted features
+are kept until both models train on that shard and the checkpoint is saved.
+The checkpoint saves both optimizers so the run can resume from that point.
+Evaluation also saves batches of predictions and token counts for each model. This recipe
 uses one complete fine-tuning epoch and stores extracted features in
 float16. The test images and features are kept for both evaluations.
 

@@ -8,7 +8,7 @@ from pathlib import Path
 import random
 import subprocess
 import sys
-from tempfile import TemporaryDirectory
+import shutil
 
 import torch
 
@@ -30,6 +30,36 @@ def check_storage():
         raise RuntimeError(f'Full-run data uses {bytes_used / 1e9:.2f} GB. '
                            'Stopped before staging a shard and writing its checkpoint.')
 
+
+def prepare_shard(root, index, rows):
+    destination = root / f'train-shard-{index:04d}'
+    if not destination.exists():
+        # Reuse verified downloads from interrupted runs that used temporary names.
+        matches = []
+        for candidate in root.glob('train-shard-*'):
+            if not candidate.is_dir() or candidate.is_symlink():
+                continue
+            try:
+                if json.loads((candidate / 'manifest.json').read_text()) != rows:
+                    continue
+            except (OSError, ValueError):
+                continue
+            count = sum(1 for file in candidate.rglob('*.jpg') if file.is_file())
+            count += sum(1 for file in (candidate / 'features').glob('*.pt') if file.is_file())
+            matches.append((count, candidate))
+        if matches:
+            max(matches)[1].replace(destination)
+        else:
+            destination.mkdir()
+    manifest = destination / 'manifest.json'
+    if manifest.exists():
+        if json.loads(manifest.read_text()) != rows:
+            raise ValueError(f'Saved shard {destination} does not match the training split')
+    else:
+        temp = manifest.with_suffix('.part')
+        temp.write_text(json.dumps(rows))
+        temp.replace(manifest)
+    return destination
 
 
 def main():
@@ -75,30 +105,29 @@ def main():
             continue
         check_storage()
         print(f'Staging training images {offset+1:,}–{offset+len(shard):,} / {len(train_rows):,}', flush=True)
-        with TemporaryDirectory(prefix='train-shard-', dir=ROOT) as name:
-            directory = Path(name)
-            (directory / 'manifest.json').write_text(json.dumps(shard))
-            with ThreadPoolExecutor(max_workers=12) as pool:
-                for _ in pool.map(partial(download, root=directory), shard):
-                    pass
-            env = dict(os.environ, VINVL_COCO_ROOT=str(directory.resolve()))
-            subprocess.run([sys.executable, '-m', 'scripts.coco_extract', '--fp16-cache'], env=env, check=True)
-            features = {row['id']: torch.load(directory/'features'/f"{row['id']}.pt", weights_only=True)
-                        for row in shard}
-            records = [(row['id'], caption) for row in shard for caption in row['captions']]
-            random.Random(4200+index).shuffle(records)
-            for mode in MODES:
-                random.seed(4200+index)
-                torch.manual_seed(4200+index)
-                measurements = train_batches(models[mode], optimizers[mode], tensorizer,
-                                             features.__getitem__, records, args.batch_size)
-                totals[mode] = [total + value for total, value in zip(totals[mode], measurements)]
+        directory = prepare_shard(ROOT, index, shard)
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            for _ in pool.map(partial(download, root=directory), shard):
+                pass
+        env = dict(os.environ, VINVL_COCO_ROOT=str(directory.resolve()))
+        subprocess.run([sys.executable, '-m', 'scripts.coco_extract', '--fp16-cache'], env=env, check=True)
+        features = {row['id']: torch.load(directory/'features'/f"{row['id']}.pt", weights_only=True)
+                    for row in shard}
+        records = [(row['id'], caption) for row in shard for caption in row['captions']]
+        random.Random(4200+index).shuffle(records)
+        for mode in MODES:
+            random.seed(4200+index)
+            torch.manual_seed(4200+index)
+            measurements = train_batches(models[mode], optimizers[mode], tensorizer,
+                                         features.__getitem__, records, args.batch_size)
+            totals[mode] = [total + value for total, value in zip(totals[mode], measurements)]
 
         completed = offset+len(shard)
         torch.save({'completed': completed, 'totals': totals, 'batch_size': args.batch_size,
                     'shard_size': SHARD_SIZE, 'models': {k:v.state_dict() for k,v in models.items()},
                     'optimizers': {k:v.state_dict() for k,v in optimizers.items()}}, pending)
         pending.replace(checkpoint)
+        shutil.rmtree(directory)
         print(f'Saved checkpoint after {completed:,} images', flush=True)
 
     for mode in MODES:

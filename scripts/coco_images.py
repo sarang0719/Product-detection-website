@@ -21,7 +21,7 @@ def download(row, root=ROOT):
         url = 'https://s3.amazonaws.com/images.cocodataset.org/' + row['image']
         subprocess.run([
             'curl', '-fsSL', '--retry', '6', '--retry-all-errors',
-            '--connect-timeout', '15', '--max-time', '90', url, '-o', tmp,
+            '--retry-max-time', '180', '--connect-timeout', '10', '--max-time', '45', url, '-o', tmp,
         ], check=True)
         with Image.open(tmp) as im:
             im.verify()
