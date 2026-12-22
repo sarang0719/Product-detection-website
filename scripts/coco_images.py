@@ -18,7 +18,11 @@ def download(row, root=ROOT):
     path.parent.mkdir(exist_ok=True, parents=True)
     if not path.is_file():
         tmp = path.with_suffix('.part')
-        subprocess.run(['curl','-fsSL','--retry','3','https://s3.amazonaws.com/images.cocodataset.org/'+row['image'],'-o',tmp],check=True)
+        url = 'https://s3.amazonaws.com/images.cocodataset.org/' + row['image']
+        subprocess.run([
+            'curl', '-fsSL', '--retry', '6', '--retry-all-errors',
+            '--connect-timeout', '15', '--max-time', '90', url, '-o', tmp,
+        ], check=True)
         with Image.open(tmp) as im:
             im.verify()
         tmp.replace(path)
