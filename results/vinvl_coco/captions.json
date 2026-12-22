@@ -1,0 +1,1538 @@
+[
+  {
+    "image_id": 105945,
+    "references": [
+      "A father holding his little child upside down.",
+      "A man in blue shirt holding a baby upside down.",
+      "A man holding a child upside down during the day.",
+      "A man holding a little boy upside down on top of a park.",
+      "a man is holding a baby upside down at a field"
+    ],
+    "none": "a man holding a child in his arms in a field.",
+    "gate_xattn": "a man holding a small child in his arms."
+  },
+  {
+    "image_id": 22371,
+    "references": [
+      "a man sitting at a desk in front of a laptop computer",
+      "A man contemplating something at a desk with a laptop.",
+      "A man in thought sitting in front of a laptop with a pen in his hand. ",
+      "A man in shirt and tie at desk with laptop.",
+      "A man that is sitting at a desk with a pen and laptop."
+    ],
+    "none": "a man sitting at a desk in front of a laptop computer.",
+    "gate_xattn": "a man sitting at a desk in front of a laptop computer."
+  },
+  {
+    "image_id": 258395,
+    "references": [
+      "A red fire truck driving down a  street.",
+      "A fire engine that is traveling down the street. ",
+      "a fire extinguisher lorry on the street moving",
+      "Fire trucks move down a city road, while children play nearby.",
+      "a fire truck with some flags going down the road "
+    ],
+    "none": "a red fire truck driving down a street next to a tall building.",
+    "gate_xattn": "a red fire truck driving down a street next to a tall building."
+  },
+  {
+    "image_id": 227736,
+    "references": [
+      "Three people sit on a bench looking out over the water. ",
+      "Three people sit on a bench together facing away.",
+      "A group of people sitting on top of a bench.",
+      "Three people sitting on a bench looking at the ocean.",
+      "people sitting on a bench facing the water."
+    ],
+    "none": "three people sitting on a bench looking out at the ocean.",
+    "gate_xattn": "two people sitting on a bench looking at the ocean."
+  },
+  {
+    "image_id": 209917,
+    "references": [
+      "A woman standing on a tennis court holding a rocket.",
+      "A woman stands on a tennis court holding a racket. ",
+      "A woman in a tennis dress stands on her side of the court.",
+      "a tennis player standing on a tennis court holding a tennis racket",
+      "A woman standing on a tennis court holding a racquet."
+    ],
+    "none": "a woman standing on top of a tennis court holding a racquet.",
+    "gate_xattn": "a woman standing on top of a tennis court holding a racquet."
+  },
+  {
+    "image_id": 133210,
+    "references": [
+      "a group of people take a rest near their luggage",
+      "Several guys waiting in chairs that are surrounded by luggage.",
+      "Several men in a room with a lot of bags and sleeping bags on the floor.",
+      "A number of suitcases, back packs and bags with people ",
+      "Young men are sitting around with their suit cases."
+    ],
+    "none": "a group of men standing next to each other near a pile of luggage.",
+    "gate_xattn": "a group of men standing next to each other near a pile of luggage."
+  },
+  {
+    "image_id": 95772,
+    "references": [
+      "A pile of rusted metal junk laying in the weeds.",
+      "A rusty apparatus is laying in a green thicket.",
+      "old rusted metal on the floor with many plants and trees",
+      "A pile of scrap metal sitting on the floor of a forest.",
+      "The rusty remains of a metal device in green weeds"
+    ],
+    "none": "a pile of wood sitting on top of a lush green forest.",
+    "gate_xattn": "a car that is laying on its side in the grass."
+  },
+  {
+    "image_id": 520012,
+    "references": [
+      "A tray topped with lots of breakfast foods.",
+      "A tray with a plate of pancakes and a plate with bacon and eggs and cucumbers and a cell phone a cup of coffee and a bottle of syrup.",
+      "some pancakes are on a paper plate next to other foods",
+      "A tray with pancakes, bacon, eggs, cucumbers, coffee and syrup.",
+      "a blue green and white tray a fork cellphone and food"
+    ],
+    "none": "a table topped with plates of food and cups of coffee.",
+    "gate_xattn": "a plate of food and a cup of coffee on a table."
+  },
+  {
+    "image_id": 81988,
+    "references": [
+      "Four kids sitting on surfboards with man in background.",
+      "children and an instructor on  a beach, with the children sitting on surfboards",
+      "A man standing on a beach next to four other people.",
+      "A group of kids being instructed on how to boogie board.",
+      "five surfers learning how to surf by the ocean"
+    ],
+    "none": "a group of people sitting on top of surfboards on top of a beach.",
+    "gate_xattn": "a group of young people riding surfboards on top of a beach."
+  },
+  {
+    "image_id": 562381,
+    "references": [
+      "a tennis player serving the tennis ball to an opponent ",
+      "A person holding up a ball and tennis racquet while on a court.",
+      "Two men on grass court playing a game of tennis.",
+      "Two people are standing on a tennis court.",
+      "A player prepares to serve the ball on a tennis court."
+    ],
+    "none": "two tennis players on a court with rackets",
+    "gate_xattn": "two tennis players on a court with rackets"
+  },
+  {
+    "image_id": 404088,
+    "references": [
+      "An umpire and catcher kneeling down next to each other during a baseball game.",
+      "A boy playing catcher and an umpire behind him.",
+      "THERE IS A BASEBALL GAME GOING ON ",
+      "a baseball player playing catcher with an umpire behind them",
+      "A catcher is kneeling with his baseball glove extended."
+    ],
+    "none": "a group of people on a field playing baseball.",
+    "gate_xattn": "a young baseball player is getting ready to catch the ball."
+  },
+  {
+    "image_id": 28452,
+    "references": [
+      "An open refrigerator door on a kitchen floor.",
+      "A fridge has some eggs and a bottle in it.",
+      "The refrigerator has a drink and a carton of eggs in it.",
+      "A few objects are sitting in an empty appliance.",
+      "a very big  fridge with nothing inside it"
+    ],
+    "none": "an empty refrigerator with the door open and a bottle in the door.",
+    "gate_xattn": "an empty refrigerator with the door open and a bottle in the door."
+  },
+  {
+    "image_id": 26942,
+    "references": [
+      "A gray tiger cat sitting at a wooden table on a chair.",
+      "A grey cat sitting in chair next to a table.",
+      "A cat sitting in a chair pulled up to a table.",
+      "A cat sitting in a chair at a table with a book on it.",
+      "A cat sitting in a chair by a table."
+    ],
+    "none": "a cat sitting on a chair next to a table with a book on it.",
+    "gate_xattn": "a cat sitting on a chair next to a table with a book on it."
+  },
+  {
+    "image_id": 87493,
+    "references": [
+      "a cell phone painted on a wall near a bike",
+      "a bike parked next to a black and white advertisement in French",
+      "A roll down door on a building with a painted sign about cell phones.",
+      "The sliding metal door has a cell phone painted on it.",
+      "A painting of a cell phone on a wall."
+    ],
+    "none": "a car painted on the side of a red garage door.",
+    "gate_xattn": "a car that is painted on the side of a building."
+  },
+  {
+    "image_id": 206783,
+    "references": [
+      "A large elephant standing next to a stone wall.",
+      "A very pretty and plump elephant by some trees.",
+      "A backwards facing elephant standing on a concrete surface.",
+      "The elephant is walking towards two large columns.",
+      "Bored elephant in bright sun in a zoo enclosure."
+    ],
+    "none": "an elephant standing on a dirt ground with trees in the background",
+    "gate_xattn": "an elephant standing on a dirt area next to trees."
+  },
+  {
+    "image_id": 217323,
+    "references": [
+      "A person wiping out on a snowboard on the ground.",
+      "A man on a snowboard walls in the snow",
+      "there is a snowboarder that has fallen in the snow",
+      "a snowboarding moving down a hill laughing ",
+      "A snowboarder is on the ground and laughing in the snow."
+    ],
+    "none": "a person on a snowboard laying in the snow.",
+    "gate_xattn": "a person on a snowboard in the snow."
+  },
+  {
+    "image_id": 477194,
+    "references": [
+      "A small sandwich with lettuce and tomato on it.",
+      "A person sets a mozzarella, basil, and tomato sandwich down upon their lap.",
+      "A large sandwich has bread, cheese and lettuce.",
+      "A sandwich filled with meat and vegetables on a bun.",
+      "A sandwich between someones legs and a drink. "
+    ],
+    "none": "a sandwich with a lot of toppings on it",
+    "gate_xattn": "a sandwich with a lot of toppings on it"
+  },
+  {
+    "image_id": 573962,
+    "references": [
+      "A picture of rush hour traffic on the streets.",
+      "A look through a window at a very busy city street.",
+      "A picture taken from inside a taxi of a crowded Asian street",
+      "a person drives as a bunch of other cars drive on a street ",
+      "A street with traffic on it as seen out of a vehicle."
+    ],
+    "none": "a city street filled with lots of traffic.",
+    "gate_xattn": "a person on a motor bike on a city street."
+  },
+  {
+    "image_id": 24223,
+    "references": [
+      "A large pepperoni and mushroom pizza being cut",
+      "A person is slicing an oven bake pizza.",
+      "a close up of a person slicing pizza",
+      "A person cutting a pizza on a stove.",
+      "A person reaching for a pizza on a pan with various toppings."
+    ],
+    "none": "a pizza sitting on top of a pan on top of a stove.",
+    "gate_xattn": "a person is cutting a pizza with a pizza cutter."
+  },
+  {
+    "image_id": 534444,
+    "references": [
+      "Many kites are in the sky at the beach.",
+      "People out at the beach flying kites ",
+      "two men flying numerous kites on a windy day",
+      "Some people are flying kites at the beach",
+      "Some folks in a very big field flying some kites."
+    ],
+    "none": "a group of people flying kites on top of a sandy beach.",
+    "gate_xattn": "a group of people flying kites on top of a sandy beach."
+  },
+  {
+    "image_id": 188718,
+    "references": [
+      "two zebras on some dirt and one is eating",
+      "A couple of zebra standing on top of a dry grass field.",
+      "Two zebras walking around and feeding on the grass.",
+      "Two zebras on grassy area next to small pond of water.",
+      "pair of zebras grazing in a desert setting."
+    ],
+    "none": "a couple of zebra standing next to each other on a dirt field.",
+    "gate_xattn": "a couple of zebra standing next to each other on a dirt field."
+  },
+  {
+    "image_id": 519744,
+    "references": [
+      "A young man standing on a skateboard wearing a hat.",
+      "A person in black pants and a purple shirt standing on a skateboard in a park area.",
+      "A young teenager is standing on his skateboard.",
+      "A young man is smiling for the camera while standing on his skateboard. ",
+      "A boy rides on a skateboard and smiles. "
+    ],
+    "none": "a boy is standing on a skateboard in a park.",
+    "gate_xattn": "a boy is standing on a skateboard in a park."
+  },
+  {
+    "image_id": 401862,
+    "references": [
+      "PEOPLE WAITING IN LINE TO GET FOOD FROM A FOOD TRUCK",
+      "People line up to buy food from a food truck.",
+      "people standing in line beside a food truck",
+      "People are lined up by a red food truck.",
+      "a line of food trucks and a group of people stand by"
+    ],
+    "none": "a group of people standing outside of food trucks.",
+    "gate_xattn": "a group of people standing outside of a red food truck."
+  },
+  {
+    "image_id": 208283,
+    "references": [
+      "A person in a vest stands next to a boat.",
+      "Girl waving sword in front of boat with cooler ",
+      "A young girl pretending to be a pirate",
+      "A girl with an eye patch is holding a sword.",
+      "A little girl standing next to a boat on a beach."
+    ],
+    "none": "a girl is standing next to a boat and holding a kite.",
+    "gate_xattn": "a girl is standing next to a boat and holding a kite."
+  },
+  {
+    "image_id": 427376,
+    "references": [
+      "A fire hydrant by a sidewalk marked with paint.",
+      "A fire hydrant in the grass next to a sidewalk with paint on it.",
+      "a red fire hydrant at the corner of a street",
+      "A red fire hydrant near a sidewalk that has been painted on.",
+      "A red fire hydrant on the corner of a sidewalk"
+    ],
+    "none": "a red fire hydrant sitting on top of a sidewalk.",
+    "gate_xattn": "a red fire hydrant sitting on top of a sidewalk."
+  },
+  {
+    "image_id": 561670,
+    "references": [
+      "a person standing in an alley with sheep",
+      "The fattened sheep are strolling down the old world lane.",
+      "A WOMAND IN ALL BLACK BEHIND TO WHITE DOGS",
+      "A person watches two sheep cross a puddled lane.",
+      "A street in an old town with two goats and a girl wandering around."
+    ],
+    "none": "two sheep walking down a street next to a woman.",
+    "gate_xattn": "two sheep walking down a street next to a woman."
+  },
+  {
+    "image_id": 261948,
+    "references": [
+      "An old suitcase made into a fabric covered bench",
+      "an orange suitcase on a table and a green cover",
+      "This is a picture of an orange suitcase bench covered in green fabric. ",
+      "a cushion topped orange  suitcase with legs",
+      "A suitcase has been re purposed into a charming bench seat."
+    ],
+    "none": "a piece of luggage with a green cover on top of it.",
+    "gate_xattn": "an orange suitcase with a green cover on top of it."
+  },
+  {
+    "image_id": 6415,
+    "references": [
+      "A knife sitting next to carrots on top of a cutting board.",
+      "Carrots are being cut into pieces with a large knife.",
+      "A butcher knife next to carrots cut to various sizes.",
+      "Carrots are sitting on a counter in different stages of cutting with a knife.",
+      "A knife and progressively finely chopped up carrots."
+    ],
+    "none": "a knife and some carrots on a table.",
+    "gate_xattn": "a knife and some carrots on a table."
+  },
+  {
+    "image_id": 150576,
+    "references": [
+      "A baby giraffe is lying down in an enclosed grassy area while a larger giraffe is walking around.",
+      "A pair of giraffes standing around in their enclosure. ",
+      "a giraffe walking in a grassy area inside a fenced area",
+      "An adult giraffe and a baby giraffe in an enclosed field.",
+      "Two giraffes one standing one sitting on green grass"
+    ],
+    "none": "a couple of giraffe standing on top of a lush green field.",
+    "gate_xattn": "a giraffe standing next to a baby giraffe on a lush green field."
+  },
+  {
+    "image_id": 404568,
+    "references": [
+      "A seagull standing on the sand of a beach",
+      "A seagull stands on the beach in front of a wave.",
+      "A seagull standing on the sand near the water.",
+      "The big bird is standing on the beach by the water. ",
+      "A seagull standing near the ocean on the sand."
+    ],
+    "none": "a couple of birds standing on top of a sandy beach.",
+    "gate_xattn": "a seagull is standing on the beach near the water."
+  },
+  {
+    "image_id": 321811,
+    "references": [
+      "Small woman with a cooking apron around her waste reaching into the oven and pulling out a plate of food.",
+      "A women who is taking something out of an oven.",
+      "A person holding a plate of food next to an open oven",
+      "A woman leaning over an open over door, holding a towel and a dish.",
+      "A woman crouches to remove a dish from an oven."
+    ],
+    "none": "a woman in a kitchen looking at a pot on the stove.",
+    "gate_xattn": "a woman is bending over in a kitchen"
+  },
+  {
+    "image_id": 261779,
+    "references": [
+      "A pinup-style photo of a woman sitting on a luggage trunk.",
+      "A women is waiting while sitting on a large trunk",
+      "a woman shades her eyes while sitting on a chest ",
+      "A woman sits on a luggage case on a sidewalk. ",
+      "A woman sitting on a trunk wearing a polka dot dress with a red belt."
+    ],
+    "none": "a woman is posing on top of a suitcase.",
+    "gate_xattn": "a woman is posing on top of a suitcase."
+  },
+  {
+    "image_id": 147375,
+    "references": [
+      "A young boy using a computer on a kitchen table.",
+      "A boy in blue shorts using an Apple laptop.",
+      "A young boy sitting at a table doing work on a laptop.",
+      "A young boy is sitting at a table with a laptop.",
+      "A boy sitting at a table playing on his laptop."
+    ],
+    "none": "a little boy that is sitting in front of a laptop.",
+    "gate_xattn": "a young boy sitting in front of a laptop computer."
+  },
+  {
+    "image_id": 202923,
+    "references": [
+      "Batter, catcher, and umpire anticipating the next pitch.",
+      "A baseball player holding a baseball bat in the game.",
+      "A baseball player stands ready at the plate.",
+      "Baseball players on the field ready for the pitch.",
+      "A view from behind a mesh fence of a baseball game."
+    ],
+    "none": "a baseball player holding a bat next to home plate.",
+    "gate_xattn": "a baseball player holding a bat next to home plate."
+  },
+  {
+    "image_id": 318314,
+    "references": [
+      "This skateboarder shows a degree of athletic ability.",
+      "A man that is on the side of the wall with a skateboard.",
+      "a man skate boarding on the side of a building ",
+      "A rare picture of an individual within this image. \n",
+      "A man riding a skateboard up the side of a wall."
+    ],
+    "none": "a person jumping a skate board in the air",
+    "gate_xattn": "a skateboarder is doing a trick in the air."
+  },
+  {
+    "image_id": 95441,
+    "references": [
+      "A flock of ducks walking along a muddy road.",
+      "A large group of birds walking together on the grass. ",
+      "Several birds are walking along a muddy field.",
+      "A bunch of geese are walking and standing in the middle of a dirt road.",
+      "A flock of geese are wading in puddles on soggy grass. "
+    ],
+    "none": "a flock of geese are standing in the water.",
+    "gate_xattn": "a flock of ducks standing on top of a puddle of water."
+  },
+  {
+    "image_id": 86582,
+    "references": [
+      "A cloth bag is on the keyboard of a laptop.",
+      "A laptop computer sitting on top of a desk.",
+      "A person watering plants with a computer in the foreground.",
+      "A knit item sitting on a laptop on a desk.",
+      "Something knitted is lying on top of a laptop."
+    ],
+    "none": "a laptop computer sitting on top of a wooden desk.",
+    "gate_xattn": "a laptop computer sitting on top of a wooden desk."
+  },
+  {
+    "image_id": 360504,
+    "references": [
+      "The clear pool stood empty as people stood around nearby.  ",
+      "some people walking around a swimming pool and trees",
+      "Large swimming pool with tents near the trees.",
+      "a large in ground swimming pool near tents",
+      "A pool with several visitors sitting beside it."
+    ],
+    "none": "a large swimming pool with umbrellas next to it.",
+    "gate_xattn": "a large swimming pool with umbrellas next to it."
+  },
+  {
+    "image_id": 90062,
+    "references": [
+      "A black and white cow stands in a paddock with firewood in the background.",
+      "A black and white cow with horns in front of a woodpile.",
+      "A cow is standing next to chopped wood looking at the camera.",
+      "A cow with a bell around its neck standing near a wood pile.",
+      "A black and white cow is standing by a wood pile."
+    ],
+    "none": "a black and white cow standing next to a wooden fence.",
+    "gate_xattn": "a black and white cow standing next to a wooden fence."
+  },
+  {
+    "image_id": 341010,
+    "references": [
+      "A man in orange garb carrying a umbrella and cell phone.",
+      "A monk holding an umbrella looking at a cellphone on a street.",
+      "A monk walking down a street holding an umbrella.",
+      "A man wearing an orange wrap holds an umbrella over himself as he uses a cell phone",
+      "A man wearing a bright orange robe holding an umbrella."
+    ],
+    "none": "a man in a monk outfit holding an umbrella and a cell phone.",
+    "gate_xattn": "a man in an orange robe is holding an umbrella."
+  },
+  {
+    "image_id": 325157,
+    "references": [
+      "A group of men in uniform standing next to each other.",
+      "a group of older solders in uniform posing for a photo ",
+      "a big group of people that are standing next to each other",
+      "A group of people posing for a picture, in military uniforms.",
+      "Many men from the armed services are gathered."
+    ],
+    "none": "a group of men standing next to each other in front of a painting.",
+    "gate_xattn": "a group of men standing next to each other in front of a painting."
+  },
+  {
+    "image_id": 575389,
+    "references": [
+      "a woman looking at laptop as she sits at a table ",
+      "the woman is sitting at a desk looking at a computer. ",
+      "a woman sits at a laptop at a table",
+      "A smiling woman working on a laptop computer in an office",
+      "A woman sitting in front of a laptop computer."
+    ],
+    "none": "a woman sitting in front of a laptop computer.",
+    "gate_xattn": "a woman sitting in front of a laptop computer."
+  },
+  {
+    "image_id": 248980,
+    "references": [
+      "A blue plate with a green salad on top of it.",
+      "We are looking at a plate full of salad.",
+      "A plate holds a large salad with broccoli.",
+      "There is a platter with a salad on white linen.",
+      "A plate of food sitting on a table, it appears to be a salad."
+    ],
+    "none": "a white plate topped with a salad and meat.",
+    "gate_xattn": "a white plate topped with a salad and meat."
+  },
+  {
+    "image_id": 37705,
+    "references": [
+      "small birds on tree branches with a sky background",
+      "A close-up of a snowy tree with red-orange fruit still attached.",
+      "A tree with snow, fruit and birds eating the fruit.",
+      "Birds eating from apples that are hanging from a tree.",
+      "Tree is spreading its pollen in the winter."
+    ],
+    "none": "a tree that has some fruit in it",
+    "gate_xattn": "a tree that has a bunch of fruit in it"
+  },
+  {
+    "image_id": 436992,
+    "references": [
+      "A small dock full of paddle boats at a lake.",
+      "some boats are docked in water a light and a cliff",
+      "a bunch of chairs that are lined up in a row",
+      "A small marine filled with lots of small boats.",
+      "their are a lot of rafts people can take into the ocean"
+    ],
+    "none": "a row of boats parked next to each other near a mountain.",
+    "gate_xattn": "a row of boats parked next to each other near a mountain."
+  },
+  {
+    "image_id": 509819,
+    "references": [
+      "A pencil is sitting on a ruler with a pair of scissors.",
+      "Scissors and string next to a pencil and other tools.",
+      "Knitting tools sit together including a pencil, scissors, and a spool of thread.",
+      "A ruler board with supplies sitting on it",
+      "A pair of scissors and a pencil on a table."
+    ],
+    "none": "a pair of scissors and some pencils on a table.",
+    "gate_xattn": "a pair of scissors and some pencils on a table."
+  },
+  {
+    "image_id": 119414,
+    "references": [
+      "A desert with icing and a sliced apple beside it.",
+      "A piece of cake with a fork and one and a half apples on the plate.",
+      "An fresh apple and a half on a plate with a slice of apple bread dribbled with cream",
+      "A dessert with cake and apples is on a plate with a fork.",
+      "The cut apples give a hint about what the cake tastes like."
+    ],
+    "none": "a white plate topped with a piece of cake and two apples.",
+    "gate_xattn": "a piece of cake and a fork on a plate."
+  },
+  {
+    "image_id": 359465,
+    "references": [
+      "A pair of skis in the open water.",
+      "Two water skies sticking up off the water .",
+      "A man falls into the sea while surfing on violent waves",
+      "A pair of skis of a wakeboarder are splashing through the water.",
+      "Person water skiing behind a boat with just skis showing."
+    ],
+    "none": "a couple of people riding water skis on top of a body of water.",
+    "gate_xattn": "a couple of people riding water skis on top of a body of water."
+  },
+  {
+    "image_id": 74181,
+    "references": [
+      "a person standing next to many luggage bags",
+      "A man standing with a lot of luggage.",
+      "A man stands with several pieces of luggage.",
+      "A man leaning against his luggage at a terminal.",
+      "A man standing with suitcases of different colors."
+    ],
+    "none": "a man standing next to a pile of luggage.",
+    "gate_xattn": "a man with a water bottle and a bunch of suitcases."
+  },
+  {
+    "image_id": 526414,
+    "references": [
+      "An upstairs living room is decorated nicely and holds a sewing machine.",
+      "A sewing machine on a table in a cluttered living room.",
+      "The living has a table where someone can do sewing on. ",
+      "A family room with sofa, television, sewing area, and book shelves.",
+      "A living room with a sewing machine during a sunny day."
+    ],
+    "none": "a living room filled with furniture and a sewing machine.",
+    "gate_xattn": "a living room filled with furniture and a sewing machine."
+  },
+  {
+    "image_id": 277289,
+    "references": [
+      "A living room filled with furniture and a window.",
+      "A living room with white couches and a stylish white ottoman turned into a table.",
+      "The living room is clean and ready to use. ",
+      "A living room with a couch, table and TV.",
+      "Well lit living room with white couch, coffee table, and TV."
+    ],
+    "none": "a living room filled with furniture and a flat screen tv.",
+    "gate_xattn": "a living room filled with furniture and a flat screen tv."
+  },
+  {
+    "image_id": 344197,
+    "references": [
+      "two baby elephants standing in the middle of a herd of elephants ",
+      "Group of elephants in a grass land on savannah",
+      "Group of elephants walking together in an open field together. ",
+      "A herd of elephants walking across a grass covered field.",
+      "A herd of elephants eat grass as cattle egrets fly overhead."
+    ],
+    "none": "a herd of elephants walking across a grass covered field.",
+    "gate_xattn": "a herd of elephants walking across a grass covered field."
+  },
+  {
+    "image_id": 550627,
+    "references": [
+      "A bunch of doughnuts with sprinkles on them",
+      "Tray of chocolate donuts with sprinkles in a display case.",
+      "Donuts on a tray in a display case ",
+      "A display of yummy looking chocolate covered donuts with sprinkles.",
+      "A tray full of sprinkle covered, chocolate glazed doughnuts."
+    ],
+    "none": "a display case filled with lots of different flavored donuts.",
+    "gate_xattn": "a box filled with different flavored donuts covered in sprinkles."
+  },
+  {
+    "image_id": 182441,
+    "references": [
+      "A bunch of birds flying around a couple of waves near the ocean.",
+      "A man standing on the beach watching some sea bird feed.",
+      "a number of birds flying over a body of water ",
+      "A man standing on a beach in front of the ocean.",
+      "A man is standing outside of the water observing the huge flock of birds. "
+    ],
+    "none": "a man standing on the beach watching a flock of birds fly by.",
+    "gate_xattn": "a man watching a flock of birds flying over the ocean."
+  },
+  {
+    "image_id": 64152,
+    "references": [
+      "A kitchen with a refrigerator freezer next to a sink.",
+      "A kitchen with a refrigerator and sink with bucket in it.",
+      "A red bucket sits in a sink next to an open refrigerator..",
+      "A kitchen with a red bucket in the sink",
+      "The refrigerator and the kitchen is being cleaned."
+    ],
+    "none": "a kitchen with a sink and a refrigerator",
+    "gate_xattn": "a kitchen with a sink and a refrigerator"
+  },
+  {
+    "image_id": 39606,
+    "references": [
+      "A person on a skateboard does an air trick.",
+      "A person jumping up into the air with a skateboard.",
+      "A skater is jumping in the air with a skateboard.",
+      "a person jumping in the air with a skateboard.",
+      "Skateboarder performing aerial trick on partly cloudy day."
+    ],
+    "none": "a man flying through the air while riding a skateboard.",
+    "gate_xattn": "a man flying through the air while riding a skateboard."
+  },
+  {
+    "image_id": 213538,
+    "references": [
+      "A couple of computer monitors sitting on top of a wooden desk.",
+      "A computer desk has a duel monitor setup, headphones, and a drink.",
+      "Two monitors sit on an organized desk area",
+      "two monitor standing on the table with one keyboard",
+      "On a natural wood table, with a red curtain as backdrop, sit two computer monitors and keyboard."
+    ],
+    "none": "a computer desk with two monitors and two keyboards.",
+    "gate_xattn": "a computer desk with two monitors and two keyboards."
+  },
+  {
+    "image_id": 273188,
+    "references": [
+      "A red stop sign sitting next to a wooden fence.",
+      "A stop sign on a street near a fence and flowering trees.",
+      "A stop sign placed in front of a concrete wall.",
+      "a stop sign next to a wooden fence",
+      "Road sign displayed near intersection next to cement wall."
+    ],
+    "none": "a stop sign in front of a concrete wall and gate.",
+    "gate_xattn": "a stop sign in front of a concrete fence."
+  },
+  {
+    "image_id": 74759,
+    "references": [
+      "A group of people sitting on the backs of elephants.",
+      "Three elephants in a circus show with tricksters sitting on top of them.",
+      "Elephants and their riders performing at a circus ",
+      "Three elephants standing on a stool with woman sitting on their necks. ",
+      "Three elephants with three women riding on top of them."
+    ],
+    "none": "a couple of elephants standing next to each other.",
+    "gate_xattn": "a couple of elephants standing next to each other."
+  },
+  {
+    "image_id": 217468,
+    "references": [
+      "A man riding on the back of a small boat.",
+      "A male is navigating his boat through goose in pond.",
+      "A colorful houseboat on a river by swans",
+      "A small boat sails in a lake as swans swim by.",
+      "Man on a houseboat floating in a small pond."
+    ],
+    "none": "a boat that is floating in the water.",
+    "gate_xattn": "a boat that is floating in the water."
+  },
+  {
+    "image_id": 94140,
+    "references": [
+      "A photo taken in a car looking at a dog in the back seat.",
+      "A dog that is in the back of a car.",
+      "A dog is resting across a backseat beside a seat belt window sign.",
+      "A brown dog laying on the back seat of a car. ",
+      "A dog sits in the back of a car."
+    ],
+    "none": "a dog is sitting in the back seat of a car.",
+    "gate_xattn": "a dog is sitting in the back seat of a car."
+  },
+  {
+    "image_id": 360610,
+    "references": [
+      "Three people on a sandy ocean beach on a sunny day.",
+      "People are playing a game of frisbee on the beach.",
+      "The two men are enjoying the day on the beach.",
+      "A couple of people standing on a beach near the ocean.",
+      "Two people are playing frisbee on the beach."
+    ],
+    "none": "a couple of people standing on top of a sandy beach.",
+    "gate_xattn": "a man standing on top of a sandy beach next to the ocean."
+  },
+  {
+    "image_id": 261780,
+    "references": [
+      "A computer desk with a laptop and television by a window.",
+      "A laptop on a desk in front of a window.",
+      "a laptop computer in front of a window with indoor plants",
+      "a desk with a laptop and a monitor",
+      "A photo of a desk arrangement next to a window."
+    ],
+    "none": "a laptop computer sitting on top of a wooden desk.",
+    "gate_xattn": "a laptop computer sitting on top of a wooden desk."
+  },
+  {
+    "image_id": 431891,
+    "references": [
+      "Bunches of carrots and broccoli on display stand.",
+      "A pile of carrots next to other green and purple vegetables.",
+      "Vegetables are stacked up high on a market stand.",
+      "A row of broccoli heads, carrot bushels, and radish bushels.",
+      "A table full of many carrots and broccoli."
+    ],
+    "none": "a pile of carrots sitting next to a pile of broccoli.",
+    "gate_xattn": "a pile of carrots sitting next to a pile of broccoli."
+  },
+  {
+    "image_id": 347666,
+    "references": [
+      "A dog and a horse standing near each other.",
+      "Three animals are standing near a body of water.",
+      "a couple of horses and a dog stand next to a stream",
+      "this is a horse and a dog by the water",
+      "Two horses on a hillside with a Beagle dog."
+    ],
+    "none": "a horse and a dog standing next to each other.",
+    "gate_xattn": "a horse standing next to a dog on a lush green field."
+  },
+  {
+    "image_id": 152740,
+    "references": [
+      "A herd of animals grazing on a dry grass field.",
+      "Numerous head of cattle are grazing in the grass.",
+      "A herd of cows grazing in a grassy field.",
+      "A herd of cattle are standing and grazing in a field.",
+      "Cows grazing in a field with rocks in the background."
+    ],
+    "none": "a herd of cattle grazing on a dry grass covered field.",
+    "gate_xattn": "a herd of cattle grazing on a dry grass covered field."
+  },
+  {
+    "image_id": 352127,
+    "references": [
+      "A group of chefs preparing food inside of a kitchen.",
+      "A side of a delivery truck with a picture of people in chefs outfits.",
+      "A billboard showing cooks in a restaurant kitchen.",
+      "A picture of the side of a semi showing chefs. ",
+      "There are a lot of cheifs that are out cooking on a photo"
+    ],
+    "none": "a group of chefs standing outside of a food truck.",
+    "gate_xattn": "a group of people standing in front of a food truck."
+  },
+  {
+    "image_id": 336493,
+    "references": [
+      "A man holding a baseball bat while standing next to home plate.",
+      "There is a baseball game going on the player is waiting to hit the ball, the umpire is at base.",
+      "There is dust coming out of the catcher's glove as a boy prepares to bat.",
+      "A catcher catches a baseball after a young kid swings and misses. ",
+      "The batter, catcher, and plate umpire are fixed on the pitcher."
+    ],
+    "none": "a group of young men playing a game of baseball.",
+    "gate_xattn": "a young baseball player is getting ready to hit the ball."
+  },
+  {
+    "image_id": 198176,
+    "references": [
+      "A woman and a dog sit on a city bench in this black and white photograph.",
+      "The old woman and her dog are sitting on the bench under a tree.",
+      "a woman is sitting on a bench with a dog",
+      "A woman is sitting on a bench with a dog.",
+      "A woman with her dog are seated on a bench."
+    ],
+    "none": "a person sitting on a bench with a dog",
+    "gate_xattn": "an old woman sitting on a bench with her dog."
+  },
+  {
+    "image_id": 251717,
+    "references": [
+      "Cattle grazing in a grassy field filled with trees.",
+      "Four black cows standing in a field of grass and trees. ",
+      "Cows and steer in a palm and vegetative field.",
+      "A group of animals that are outside in the wild.",
+      "Some Cows stand around some tall grass and trees on a sunny day. "
+    ],
+    "none": "a cow is standing in a field near some palm trees.",
+    "gate_xattn": "a cow in a field near many trees"
+  },
+  {
+    "image_id": 66568,
+    "references": [
+      "Two teddy bears lie propped up against a wall.",
+      "THER ARE TWO STUFF ANIMALS ON THE TABLE ",
+      "two teddy bears sitting on a chair and wearing costumes ",
+      "A couple of teddy bears sitting next to a bunch of juggling balls.",
+      "Two teddy bears with balloons on a chair "
+    ],
+    "none": "a couple of teddy bears sitting next to each other.",
+    "gate_xattn": "two teddy bears with hats and balls sitting next to each other."
+  },
+  {
+    "image_id": 580835,
+    "references": [
+      "Up close picture of broccoli with plants behind it",
+      "A head of broccoli grows in a garden.",
+      "A close up of some freshly grown broccoli",
+      "Broccoli is growing in the bright shuny sunlight.",
+      "a large head of broccoli in a green garden"
+    ],
+    "none": "a close up of a green plant with leaves",
+    "gate_xattn": "a close up of a green plant with leaves"
+  },
+  {
+    "image_id": 161370,
+    "references": [
+      "A living room filled with nice furniture and a persian rug.",
+      "an image of a living room setting with furniture and curtains",
+      "An open living room with brown walls and beige carpeting",
+      "A living area with some couches and a painting",
+      "A large tan living room bathed in sunlight."
+    ],
+    "none": "a living room with a chair and a couch and a rug",
+    "gate_xattn": "a living room with a chair and a couch and a rug"
+  },
+  {
+    "image_id": 506577,
+    "references": [
+      "A green mountain bike sitting next to a bridge as a train passes by.",
+      "A bicycle leaning on a concrete wall next to railroad tracks. ",
+      "A bicycle is leaning against a concrete wall near by a rail and train.",
+      "Bicycle, backpack and can of pop resting on concrete near train track.",
+      "A bicycle leans against a graffitied cement wall."
+    ],
+    "none": "a bicycle leaning against a concrete wall with a train passing by in the background.",
+    "gate_xattn": "a bicycle leaning against a concrete wall with a train passing by in the background."
+  },
+  {
+    "image_id": 227523,
+    "references": [
+      "A red stop sign sitting under two green street signs.",
+      " Stop sign and other street signs with a building in the background",
+      "A stop sign at an intersection with trees and a building behind it.",
+      "Two street signs on top of a stop sign.",
+      "A stop sign on the corner of Spring Street and 11th Street."
+    ],
+    "none": "a stop sign with two street signs on top of it.",
+    "gate_xattn": "a stop sign with two street signs on top of it."
+  },
+  {
+    "image_id": 153966,
+    "references": [
+      "A cat laying on a blanket in a cage. ",
+      "And old cat looks out while inside of a cage. ",
+      "a blind cat is sitting in a cage",
+      "A tiger lay laying on a blanket in a cage.",
+      "A black and white close up of a car in a cage."
+    ],
+    "none": "a cat that is laying down on a bed.",
+    "gate_xattn": "a cat that is laying down on a bed."
+  },
+  {
+    "image_id": 439398,
+    "references": [
+      "A toilet in a bathroom with other bathroom accessories. ",
+      "A toilet that has some visible piping that winds above it.",
+      "this bathroom is small and has a beige toilet ",
+      "Toilet with pipe and white walls with toilet paper roll",
+      "A bathroom toilet with a unique flushing system."
+    ],
+    "none": "a white toilet sitting next to a walk in shower.",
+    "gate_xattn": "a white toilet sitting next to a walk in shower."
+  },
+  {
+    "image_id": 360170,
+    "references": [
+      "A group of people sit around a table at a restaurant.  ",
+      "A group of people at a dining table in a very large room.",
+      "Friends gather around a table for dinner at a nice restaurant.",
+      "People sitting around an oval table in a restaurant posing for a photo.",
+      "A group of people sitting around a table sharing a meal."
+    ],
+    "none": "a group of people sitting around a table.",
+    "gate_xattn": "a group of people sitting around a table."
+  },
+  {
+    "image_id": 254750,
+    "references": [
+      "A bathroom that has a sink, toilet and mirror.",
+      "A small bathroom has a green toilet and vanity with black and white tile.",
+      "A bathroom with a toilet, sink, mirror and tiled floors and walls.",
+      "A small bathroom with a pedestal sink and toilet",
+      "A toilet in a bathroom next to a sink."
+    ],
+    "none": "a small bathroom with a toilet, sink, and mirror.",
+    "gate_xattn": "a bathroom with a toilet, sink, and mirror in it."
+  },
+  {
+    "image_id": 530162,
+    "references": [
+      "Several people standing on a sidewalk under an umbrella.",
+      "Some people standing on a dark street with an umbrella.",
+      "A man holding an umbrella for other people. ",
+      "Several people standing outside in the rain, one holding an umbrella.",
+      "A man holding a large umbrella with some girls and a woman underneath."
+    ],
+    "none": "a group of people standing around each other under an umbrella.",
+    "gate_xattn": "a couple of people that are under a umbrella"
+  },
+  {
+    "image_id": 207437,
+    "references": [
+      "A man and a woman hold each other in this photograph",
+      "A man and woman stand together in evening wear.",
+      "A couple from the 70s are holding each other close.",
+      "A man standing next to a beautiful woman in a white dress.",
+      "A man and woman wearing dance fever attire are embracing one another."
+    ],
+    "none": "a couple of people that are dressed up.",
+    "gate_xattn": "a man and a woman standing next to each other."
+  },
+  {
+    "image_id": 307292,
+    "references": [
+      "A man in a suit and tie wearing a wedding ring.",
+      "A smiling man leaning his head against his hand wearing a suit.",
+      "a person in a suit holding his hand on his head",
+      "a smiling bearded man is wearing a suit and tie",
+      "A man in a suit smiles and holds his head."
+    ],
+    "none": "a man in a suit and tie is smiling.",
+    "gate_xattn": "a man in a suit and tie is smiling."
+  },
+  {
+    "image_id": 48743,
+    "references": [
+      "A group of boys in baseball uniforms on a ball field.",
+      "A boy in a baseball uniform running towards his teammates. ",
+      "A baseball player running towards his teammates. ",
+      "Opposing baseball teams meet to shake hands with each other.",
+      "This is a baseball player running towards the rest of his team smiling."
+    ],
+    "none": "a group of men standing on top of a baseball field.",
+    "gate_xattn": "a group of men standing on top of a baseball field."
+  },
+  {
+    "image_id": 214919,
+    "references": [
+      "A white container filled with lots of food.",
+      "A dish of very tasty looking food with some veggies.",
+      "Assorted food items displayed in white dish on wooden table.",
+      "A plate full of food including:  broccoli, quinoa, black beans and vegetables.\n ",
+      "A bowl full of food, including broccoli and corn."
+    ],
+    "none": "a white plate topped with rice and broccoli.",
+    "gate_xattn": "a plate of food that includes broccoli and rice."
+  },
+  {
+    "image_id": 28506,
+    "references": [
+      "A kitchen with many pots and pans hanging on the wall ",
+      "A kitchen with pots hanging over the stove. ",
+      "a long line of pans that are hanging on the wall",
+      "there are many pots that are hanging on the wall in the kitchen",
+      "Hanging frying pans in small, tidy commercial kitchen."
+    ],
+    "none": "a kitchen counter with pots and pans hanging above it.",
+    "gate_xattn": "a kitchen counter with pots and pans hanging above it."
+  },
+  {
+    "image_id": 299295,
+    "references": [
+      "Two red and yellow trains parked next to each other.",
+      "Two railroad trains with different front cars together",
+      "two yellow and red trains parked on the tracks ",
+      "Red and yellow trains sitting side by side to each other. ",
+      "The front of modern commuter trains at the station"
+    ],
+    "none": "two trains are parked next to each other on the tracks.",
+    "gate_xattn": "two trains are parked next to each other on the tracks."
+  },
+  {
+    "image_id": 380300,
+    "references": [
+      "A cake made to look like a hot dog and a ketchup bottle.",
+      "a hot dog with mustard and ketchup and a bottle ",
+      "A toy hot dog and ketchup bottle on a table.",
+      "The hot dog cake has been decorated to look real. ",
+      "A cake made to look like a hot dog sandwich."
+    ],
+    "none": "a cake and some cupcakes on a table.",
+    "gate_xattn": "a cake and some cupcakes on a table."
+  },
+  {
+    "image_id": 252177,
+    "references": [
+      "Hard plastic chairs in a dimly lit room.",
+      "Four green chairs attached to wall with white clock above",
+      "A wall with a set of two rows of chairs below a wall clock.",
+      "There's an empty waiting room with a clock overhead",
+      "Chairs on a wall with a clock above them."
+    ],
+    "none": "a row of chairs sitting next to each other in a room.",
+    "gate_xattn": "a row of chairs sitting next to each other in a room."
+  },
+  {
+    "image_id": 58851,
+    "references": [
+      "The bench is empty at night in the park",
+      "A park bench at night with a residential street in the background.",
+      "A cement bench is in a creepy looking park.",
+      "A bench near a grassy area near a parked car. ",
+      "A park at night is shown, with an empty bench centered"
+    ],
+    "none": "a blue bench sitting on top of a grass covered field.",
+    "gate_xattn": "a blue bench sitting on top of a grass covered field."
+  },
+  {
+    "image_id": 199403,
+    "references": [
+      "A person stands with a tie and skirt on.",
+      "A girl in a red skirt and red tye with a blazer.",
+      "A very cute girl wearing a red tie and skirt.",
+      "a tall young female wearing a red dress and black coat",
+      "A lady wearing a school-girl like outfit posing for the camera. "
+    ],
+    "none": "a woman wearing a red tie and a black jacket.",
+    "gate_xattn": "a woman wearing a red tie and a black jacket."
+  },
+  {
+    "image_id": 540280,
+    "references": [
+      "Photography equipment and a light sitting in a room.",
+      "A large umbrella set up with a black light.",
+      "A light that is sitting underneath a umbrella.",
+      "It is a lighting rig setup by a photographer ",
+      "A digital camera beside an umbrella type photography lighting equipment"
+    ],
+    "none": "a camera and an umbrella on a tripod.",
+    "gate_xattn": "a camera and an umbrella on a tripod."
+  },
+  {
+    "image_id": 298691,
+    "references": [
+      "a big bowl on a table filled with broccoli ",
+      "A pan that has some meat and vegetables in it.",
+      "A metal pan of food that includes broccoli and nuts.",
+      "A broccoli based stir fry in a metal round pan with nuts on top.",
+      "A bowl of several different types of vegetables."
+    ],
+    "none": "a pan filled with meat and vegetables on top of a wooden table.",
+    "gate_xattn": "a pan filled with meat and vegetables on top of a wooden table."
+  },
+  {
+    "image_id": 200291,
+    "references": [
+      "Assorted food items displayed on light blue plates.",
+      "A couple of plates of food sitting on a table.",
+      "Two plates holding a spoon and some food.",
+      "A plate of tater tots with mustard next to a tuna sandwich and tomatoes.",
+      "A couple of plates topped with food on a table."
+    ],
+    "none": "a couple of plates of food on a table.",
+    "gate_xattn": "a plate of food and a bowl of food on a table."
+  },
+  {
+    "image_id": 472088,
+    "references": [
+      "People sitting down during a tour boat excursion.",
+      "A man with a umbrella on a boat with people.",
+      "There is a man holding a umbrella sitting looking",
+      "a person sitting down holding an open umbrella",
+      "A man sitting next to his lover while holding an umbrella."
+    ],
+    "none": "two men sitting on a boat holding umbrellas.",
+    "gate_xattn": "two men sitting on a boat holding umbrellas."
+  },
+  {
+    "image_id": 376177,
+    "references": [
+      "A group of people observing two planes at an air show. ",
+      "A family walks on a runway near huge planes.",
+      "People walking towards aircrafts on display outside during the day.",
+      "People walking around two different Air Force airplanes.",
+      "Large, air force airplanes sit on a runway while tourists look at them."
+    ],
+    "none": "a group of people walking past two large airplanes on top of a field.",
+    "gate_xattn": "a group of people standing in front of two airplanes."
+  },
+  {
+    "image_id": 436426,
+    "references": [
+      "A smart device sitting on top of a brick counter.",
+      "A cell phone flipped open near a lamp.",
+      "A flip up cell phone with keypad on top of a book",
+      "A grey flip phone on a table next to a lamp.",
+      "An electronic device on a table next to a lamp. "
+    ],
+    "none": "a cell phone that is sitting on a table.",
+    "gate_xattn": "a cell phone sitting on top of a table."
+  },
+  {
+    "image_id": 136433,
+    "references": [
+      "A man that is standing up holding a suitcase.",
+      "Man walking in busy airport with suitcase and empty baggage area.",
+      "A traveler pulls a wheeled suitcase past a baggage carousel.",
+      "A man pulling some luggage at the airport",
+      "A person who is walking with some luggage behind them."
+    ],
+    "none": "a person standing in a terminal with their hands in their pockets.",
+    "gate_xattn": "a person with a racket in their hand in a room."
+  },
+  {
+    "image_id": 249352,
+    "references": [
+      "A black and white toilet with a plunger.",
+      "A toilet has a rug, and a plunger next to it.",
+      "A small stall with large tiles, a toilet and two plungers",
+      "A small restroom with a single toilet and wooden toilet seat.",
+      "A toilet, plunger and rug in a tiled bathroom stall."
+    ],
+    "none": "a bathroom with a toilet and a rug in it",
+    "gate_xattn": "a toilet in a bathroom with a rug next to it."
+  },
+  {
+    "image_id": 229529,
+    "references": [
+      "a guy laying on his surf board waiting for the wave",
+      "A surfer riding a surfboard through cresting ocean waves.",
+      "a person on a surf board in the ocean",
+      "Surfer riding on top of wave of water in ocean",
+      "A man riding a surfboard on a wave in the ocean."
+    ],
+    "none": "a surfer is riding a wave in the ocean.",
+    "gate_xattn": "a surfer is riding a wave in the ocean."
+  },
+  {
+    "image_id": 534533,
+    "references": [
+      "there is a very large video game control being held",
+      "A hand grasping on to a Wii controller.",
+      "A hand is holding a white electronic device.",
+      "A white Nintendo Wii game controller shaped like a gun.",
+      "A Wii remote and nunchuk that someone's hand is holding on to."
+    ],
+    "none": "a person is holding two video game controllers.",
+    "gate_xattn": "a person holding a nintendo wii game controller."
+  },
+  {
+    "image_id": 514147,
+    "references": [
+      "An umpire, a guy in a red uniform and a guy in a green uniform",
+      "A batter swings at the ball while the catcher and umpire watch.",
+      "A man that is standing in the dirt with a baseball bat.",
+      "A baseball player is swinging a baseball bat.",
+      "A batter, catcher, and umpire in a baseball game. "
+    ],
+    "none": "a baseball player swinging a bat on top of a field.",
+    "gate_xattn": "a baseball player swinging a bat on top of a field."
+  },
+  {
+    "image_id": 247184,
+    "references": [
+      "A bathroom being remodeled with a white toilet.",
+      "An old bathroom with a toilet and unpainted walls.",
+      "A nasty view of a clean white toilet in the image. ",
+      "A toilet sits in an unfinished water closet.",
+      "SMALL BATHROOM UNDER REMODEL,WITH JUST A TOILET AND ONE ROLL OF TOILET PAPER"
+    ],
+    "none": "a white toilet sitting in a bathroom next to a window.",
+    "gate_xattn": "a white toilet sitting in a bathroom next to a window."
+  },
+  {
+    "image_id": 557135,
+    "references": [
+      "A large empty bathroom with a walk in shower tub.",
+      "A large bathroom that is very well kept",
+      "A bathroom that has two sinks and a shower.",
+      "THE VIEW OF A BATHROOM WITH WASHBASINS AND A LARGE MIRROR.",
+      "A large white bathroom with white cabinets and double sinks"
+    ],
+    "none": "a bathroom with three sinks and three mirrors.",
+    "gate_xattn": "a bathroom with a double sink and a large mirror."
+  },
+  {
+    "image_id": 408859,
+    "references": [
+      "a bathroom with a sink a mirror and a toilet",
+      "A small bathroom contains a toilet and a sink.",
+      "The toilet seat is up on a toilet. ",
+      "A high shot of a compact bathroom in a vehicle.",
+      "Birds eye view of a small, compact bathroom."
+    ],
+    "none": "a small bathroom with a toilet and a sink.",
+    "gate_xattn": "a small bathroom with a toilet and a sink."
+  },
+  {
+    "image_id": 556349,
+    "references": [
+      "Red motorcycle parked outside of large building in the city, ",
+      "A motorcycle parked on a sidewalk with a man in the background. ",
+      "A red motorcylcle parked outside a building on the sidewalk.",
+      "A motorcycle is pictured outside of a building with a man walking away from it.",
+      "A motorcycle on the sidewalk outside of a building. "
+    ],
+    "none": "a red motorcycle parked on the side of a building.",
+    "gate_xattn": "a red motorcycle parked next to a building on a sidewalk."
+  },
+  {
+    "image_id": 378814,
+    "references": [
+      "A Giraffe looking down as another giraffe in the background in looking through a fence ",
+      "A giraffe standing beside a tree and fence with another giraffe on the other side.",
+      "A giraffe standing by a palm team with fence in the background. ",
+      "A giraffe in a pen looks down towards the ground.",
+      "Two giraffes in a enclosure one bending towards something."
+    ],
+    "none": "a giraffe standing next to a tree next to a fence.",
+    "gate_xattn": "a giraffe standing next to a tree near a fence."
+  },
+  {
+    "image_id": 344909,
+    "references": [
+      "A red and gold painted fire hydrant on the street",
+      "a fire hydrant on the side of the road",
+      "A multicolored fire hydrant that is on the sidewalk.",
+      "A fire hydrant on the side of a street.",
+      "A fire hydrant is standing on the sidewalk with two spouts."
+    ],
+    "none": "a pink fire hydrant next to a no parking sign.",
+    "gate_xattn": "a pink fire hydrant next to a no parking sign."
+  },
+  {
+    "image_id": 207205,
+    "references": [
+      "A plate full of meat, vegetables and rice.",
+      "A BBQ steak on a plate next to mashed potatoes and mixed vegetables.",
+      "A gorgeous steak is shown on a platter flanked by grilled vegetables and couscous.",
+      "A steak and vegetable meal on a plate.",
+      "A plate full of food containing broccoli, carrots, rice and a steak."
+    ],
+    "none": "a plate with some meat and vegetables on it",
+    "gate_xattn": "a plate with some meat and vegetables on it"
+  },
+  {
+    "image_id": 131504,
+    "references": [
+      "A BRICK TOWER WITH A BIG CLOCK IN THE MIDDLE OF IT.",
+      "A large building with a metal clock on the front.",
+      "A clock is shown on the side of a building.",
+      "A church steeple clock with roman numerals set at 1:00. ",
+      "A clock set onto the face of an old stone building."
+    ],
+    "none": "a clock that is on the side of a building.",
+    "gate_xattn": "a clock that is on the side of a building."
+  },
+  {
+    "image_id": 481446,
+    "references": [
+      "A young man wearing a tie and a blue shirt.",
+      "A boy in a school uniform gives a knowing look to the camera.",
+      "The boy is wearing a shirt with a tie. ",
+      "a young boy is dressed in a shirt and tie",
+      "Wistful look on a young fellow dressed in blue shirt and tie."
+    ],
+    "none": "a young boy is wearing a shirt and tie.",
+    "gate_xattn": "a young boy wearing a shirt and tie."
+  },
+  {
+    "image_id": 467062,
+    "references": [
+      "A picture of two expire time meters on the street",
+      "two parking meters with the time expired flag up",
+      "A close up of two time expired parking meters",
+      "two parking meters with time expired signs and a building",
+      "an artisitic shot of two expired parking meteres"
+    ],
+    "none": "a close up of two parking meters on a city street",
+    "gate_xattn": "a close up of two parking meters on a city street"
+  },
+  {
+    "image_id": 85144,
+    "references": [
+      "Two skiers in the snow out in the open ",
+      "Two skiers travel past a vast field of blowing snow.",
+      "A couple of men riding skis on a snow covered slope.",
+      "Two people dressed in snow gear with ski and poles walking through the snow. ",
+      "Two people with backpacks skiing on snow covered slopes."
+    ],
+    "none": "a couple of people riding skis down a snow covered slope.",
+    "gate_xattn": "a couple of people riding skis down a snow covered slope."
+  },
+  {
+    "image_id": 40946,
+    "references": [
+      "Sheep are in a field near a fence and on a tractor.",
+      "a large group of sheep eating from a manger",
+      "The sheep are grazing in the barn where a trolley full of hay is brought. ",
+      "A herd of sheep grazing from truck of hay.",
+      "Many sheep gather on a truck and in a field eating hay."
+    ],
+    "none": "a group of sheep eating hay out of a trough.",
+    "gate_xattn": "a group of sheep eating hay out of a trough."
+  },
+  {
+    "image_id": 103491,
+    "references": [
+      "The man is skiing alone on the snow",
+      "a man in yellow is skiing in the snow",
+      "A man riding skis across a snow covered ground.",
+      "There is a man skiing in the snow.",
+      "A cross-country skier follows a track with the sun to his right."
+    ],
+    "none": "a man riding skis on top of snow covered ground.",
+    "gate_xattn": "a person on some skis in the snow."
+  },
+  {
+    "image_id": 145369,
+    "references": [
+      "A herd of elephants walking among the grass.",
+      "A small herd of elephants standing in the grass",
+      "A group of elephants standing in a field in front of trees.",
+      "A herd of elephants walking in grassy area with trees in the background.",
+      "an image of several elephants herding in the pasture"
+    ],
+    "none": "a herd of elephants standing on top of a lush green field.",
+    "gate_xattn": "a herd of elephants standing on top of a grass covered field."
+  },
+  {
+    "image_id": 151081,
+    "references": [
+      "A man is plowing the field in preparation.",
+      "A tractor that is driving over some farmland. ",
+      "A tractor on a field and a airplane in the sky.",
+      "A tractor works on a farm next to a road.",
+      "A farmland with a vehicle working on the land. "
+    ],
+    "none": "an airplane is flying over a field with a tractor in it.",
+    "gate_xattn": "an airplane is flying over a field with a tractor in it."
+  },
+  {
+    "image_id": 404338,
+    "references": [
+      "A pole with multiple traffic signs near trees and bushes. ",
+      "Several road signs that are written in a foreign language. ",
+      "a street sign on a pole with buildings in the background",
+      "The signs are clearly visible for us to see. ",
+      "Direction signs hang on a pole across from a red home."
+    ],
+    "none": "a street sign with several different directions on it.",
+    "gate_xattn": "a street sign with several different directions on it."
+  },
+  {
+    "image_id": 568337,
+    "references": [
+      "Two little white boxes are on a mat.",
+      "Two toy sized open cases, one full one empty.",
+      "Two small white plastic boxes sit on a tiled surface.",
+      "Small white storage boxes on a counter top.",
+      "Two small plastic objects resembling a suitcase. "
+    ],
+    "none": "a couple of toy toilets sitting on top of a table.",
+    "gate_xattn": "a couple of plastic containers sitting on top of a table."
+  },
+  {
+    "image_id": 56248,
+    "references": [
+      "Looking out of a commuter bus at a small town grocery",
+      "a view of the inside of a public transit bus",
+      "Blue seats in a bus in a city.",
+      "A city bus with hard blue double seats",
+      "Some seats in a bus parked near a grocery store."
+    ],
+    "none": "the inside of a bus with blue seats and a window.",
+    "gate_xattn": "the inside of a bus with blue seats and a window."
+  },
+  {
+    "image_id": 364340,
+    "references": [
+      "A white clock tower with palm trees in the foreground.",
+      "A white clock tower towering over a small town.",
+      "A row of palm trees along a walkway near a building with a tall tower.",
+      "A tower with a clock and people in a community square with palm trees.",
+      "a tall clock tower with trees in front of it"
+    ],
+    "none": "a large white clock tower towering over a city.",
+    "gate_xattn": "a large white clock tower towering over a city."
+  },
+  {
+    "image_id": 361472,
+    "references": [
+      "Small children with protective gear playing in a park. ",
+      "Small children stand near bicycles at a skate park.",
+      "Boys wearing helmets carry a bicycle up a ramp at a skate park.",
+      "small children playing with bikes on sloped concrete park",
+      "A group of young children riding bikes and skateboards with each other."
+    ],
+    "none": "a couple of kids with skateboards and bikes.",
+    "gate_xattn": "a couple of kids with skateboards and bikes."
+  },
+  {
+    "image_id": 568115,
+    "references": [
+      "Some street lights are hanging at an intersection.",
+      "A traffic light handing over a city street.",
+      "small city street scene with traffic signals at intersection.",
+      "A traffic light currently is it red in the town. ",
+      "A truck that is driving under a stoplight."
+    ],
+    "none": "a street with traffic lights and a church in the background.",
+    "gate_xattn": "a street with traffic lights and a church in the background."
+  },
+  {
+    "image_id": 445812,
+    "references": [
+      "This bathroom has a toilet that sits back in a small niche and a shower with sliding glass doors.",
+      "A toilet is sitting in a home bathroom",
+      "THERE IS A TOILET IN THE BATHROM AND A SHOWER IN THERE ",
+      "A view of a bathroom with a yellow towel sitting on the shower.",
+      "A bathroom with a white toilet and walk in shower"
+    ],
+    "none": "a white toilet sitting next to a walk in shower.",
+    "gate_xattn": "a white toilet sitting next to a walk in shower."
+  },
+  {
+    "image_id": 502558,
+    "references": [
+      "An oversized picture of a train has a conductor standing by it.",
+      "A picture of a steam train with a conductor on the ground.",
+      "The sign has a man standing beside a train going down the tracks.",
+      "a train that is much larger than it should be, probably due to radiation",
+      "a poster of a man and a green train engine"
+    ],
+    "none": "a poster of a train with a man standing next to it.",
+    "gate_xattn": "a poster of a train with a man standing next to it."
+  },
+  {
+    "image_id": 233882,
+    "references": [
+      "A small red plane sitting on top of an airport tarmac.",
+      "Person examining red plane out on the runway",
+      "A small red plane sitting in a open field.",
+      "A light propeller aircraft is prepared for flight on a rural runway",
+      "A large, red air plane, is parked with a man standing near. "
+    ],
+    "none": "a man stands next to a red airplane on a runway.",
+    "gate_xattn": "a red airplane is parked on a runway."
+  },
+  {
+    "image_id": 527313,
+    "references": [
+      "A person prepares to eat a large hamburger.",
+      "A women who is picking up a large sandwich.",
+      "A man that is sitting down holding a sandwich.",
+      "a woman holding onto a big hamburger by a table ",
+      "A man getting ready to eat a large sandwich."
+    ],
+    "none": "a man holding a sandwich in his hands.",
+    "gate_xattn": "a woman holding a sandwich in her hands."
+  },
+  {
+    "image_id": 10115,
+    "references": [
+      "A room filled with furniture and curtains on top of carpet.",
+      "A look into a very tiny narrow rest room.",
+      "A blue towl is hanging on a rack on the bathroom door.",
+      "View into a cramped bathroom with shower, toilet, and sink.",
+      "An open bathroom with a skyscraper shower curtain"
+    ],
+    "none": "a bathroom with a toilet and a sink in it",
+    "gate_xattn": "a bathroom with a toilet and a sink in it"
+  },
+  {
+    "image_id": 109445,
+    "references": [
+      "A white paper topped with square slices of pizza.",
+      "Several slices of pizza some with pepperoni some just cheese.",
+      "Several slices of pepperoni pizza sliced into squares.",
+      "Slices of square cut pizza displayed on wooden surface.",
+      "Several small slices of pizza on a table."
+    ],
+    "none": "a close up of a plate of pizza on a table",
+    "gate_xattn": "a close up of a plate of pizza on a table"
+  }
+]

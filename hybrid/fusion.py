@@ -44,6 +44,10 @@ class HybridFusion(nn.Module):
         self.region_dim = region_dim
         self.pos_dim = pos_dim
 
+        self.settings = dict(region_dim=region_dim, pos_dim=pos_dim, dino_dim=dino_dim,
+                             hidden=hidden, heads=heads, dropout=dropout, mode=mode)
+        if mode == "none":
+            return
         self.r_proj = nn.Linear(region_dim, hidden)
         self.c_proj = nn.Linear(dino_dim, hidden)
         self.gate = nn.Linear(2 * hidden, hidden)
@@ -51,7 +55,7 @@ class HybridFusion(nn.Module):
         self.p_proj = nn.Linear(dino_dim, hidden)
         self.ln_q = nn.LayerNorm(hidden)
         self.ln_kv = nn.LayerNorm(hidden)
-        self.xattn = nn.MultiheadAttention(hidden, heads, dropout=dropout, batch_first=True)
+        self.xattn = nn.MultiheadAttention(hidden, heads, dropout=dropout)
 
         self.drop = nn.Dropout(dropout)
         self.out = nn.Linear(hidden, region_dim)
@@ -87,8 +91,9 @@ class HybridFusion(nn.Module):
             if dino_patches is None:
                 raise ValueError("gate_xattn mode needs dino_patches")
             kv = self.ln_kv(self.p_proj(dino_patches.to(dtype)))
-            attn, _ = self.xattn(self.ln_q(r), kv, kv, need_weights=False)
-            ctx = ctx + attn
+            attn, _ = self.xattn(self.ln_q(r).transpose(0, 1), kv.transpose(0, 1),
+                                  kv.transpose(0, 1), need_weights=False)
+            ctx = ctx + attn.transpose(0, 1)
 
         delta = self.out(self.drop(ctx))
         if region_mask is not None:
@@ -131,7 +136,7 @@ class HybridCaptioner(nn.Module):
 
         self.oscar.save_pretrained(save_dir)
         torch.save(
-            {"state_dict": self.fusion.state_dict(), "mode": self.fusion.mode},
+            {"settings": self.fusion.settings, "state_dict": self.fusion.state_dict(), "mode": self.fusion.mode},
             os.path.join(save_dir, "hybrid_fusion.pt"),
         )
 
@@ -145,10 +150,15 @@ class HybridCaptioner(nn.Module):
         state = None
         if os.path.exists(path):
             blob = torch.load(path, map_location="cpu")
+            fusion_kwargs = {**blob.get("settings", {}), **fusion_kwargs}
             fusion_kwargs.setdefault("mode", blob["mode"])
+            if fusion_kwargs["mode"] != blob["mode"]:
+                raise ValueError("Checkpoint fusion mode mismatch")
             state = blob["state_dict"]
+        else:
+            fusion_kwargs.setdefault("mode", "none")
         fusion = HybridFusion(**fusion_kwargs)
-        if state is not None:
+        if state is not None and fusion.mode != "none":
             fusion.load_state_dict(state)
         return cls(oscar, fusion)
 

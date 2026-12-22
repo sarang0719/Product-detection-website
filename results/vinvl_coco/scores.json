@@ -1,0 +1,72 @@
+{
+  "dataset": "COCO 2014 Karpathy sample",
+  "seed": 42,
+  "train_images": 128,
+  "test_images": 128,
+  "epochs": 2,
+  "beam_width": 5,
+  "initialization": "mirrored COCO-fine-tuned Oscar+ Base",
+  "detector": "VinVL X152-C4",
+  "dino": "DINOv2 ViT-B/14",
+  "sources": {
+    "captioner": "https://huggingface.co/michelecafagna26/vinvl-base-image-captioning",
+    "detector": "https://huggingface.co/michelecafagna26/vinvl_vg_x152c4",
+    "dino": "https://huggingface.co/facebook/dinov2-base"
+  },
+  "runs": {
+    "none": {
+      "name": "VinVL baseline",
+      "next_token_accuracy": 59.21,
+      "correct_tokens": 945,
+      "target_tokens": 1596,
+      "metrics": {
+        "BLEU-1": 73.58,
+        "BLEU-2": 57.24,
+        "BLEU-3": 44.78,
+        "BLEU-4": 35.32,
+        "ROUGE-L": 56.72,
+        "CIDEr": 135.65,
+        "METEOR": 30.08
+      },
+      "training": [
+        {
+          "epoch": 1,
+          "loss": 1.7202890404720896,
+          "masked_accuracy": 63.91752577319588
+        },
+        {
+          "epoch": 2,
+          "loss": 1.5207140071753724,
+          "masked_accuracy": 65.02209131075111
+        }
+      ]
+    },
+    "gate_xattn": {
+      "name": "VinVL + DINOv2",
+      "next_token_accuracy": 59.84,
+      "correct_tokens": 955,
+      "target_tokens": 1596,
+      "metrics": {
+        "BLEU-1": 75.26,
+        "BLEU-2": 58.84,
+        "BLEU-3": 45.6,
+        "BLEU-4": 35.11,
+        "ROUGE-L": 56.91,
+        "CIDEr": 135.73,
+        "METEOR": 29.77
+      },
+      "training": [
+        {
+          "epoch": 1,
+          "loss": 1.7276387814876784,
+          "masked_accuracy": 63.328424153166424
+        },
+        {
+          "epoch": 2,
+          "loss": 1.5221069099625713,
+          "masked_accuracy": 64.35935198821797
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,8 @@
+-r requirements-train.txt
+torch>=2.6
+transformers==4.57.6
+matplotlib
+timm
+einops
+yacs
+opencv-python-headless

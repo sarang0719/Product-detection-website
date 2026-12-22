@@ -1,0 +1,69 @@
+{
+  "dataset": "jxie/flickr8k",
+  "seed": 42,
+  "train": 128,
+  "test": 1000,
+  "epochs": 2,
+  "batch": 8,
+  "device": "mps",
+  "reuse": true,
+  "runs": {
+    "none": {
+      "BLEU-1": 62.38,
+      "BLEU-2": 48.36,
+      "BLEU-3": 35.41,
+      "BLEU-4": 25.42,
+      "ROUGE-L": 50.02,
+      "CIDEr": 64.18,
+      "accuracy": 45.14,
+      "correct": 6137,
+      "tokens": 13595,
+      "loss": []
+    },
+    "cls_add": {
+      "BLEU-1": 62.91,
+      "BLEU-2": 45.95,
+      "BLEU-3": 31.88,
+      "BLEU-4": 21.77,
+      "ROUGE-L": 48.37,
+      "CIDEr": 59.46,
+      "accuracy": 41.11,
+      "correct": 5589,
+      "tokens": 13595,
+      "loss": [
+        3.2693,
+        3.5535
+      ]
+    },
+    "gate": {
+      "BLEU-1": 72.52,
+      "BLEU-2": 55.79,
+      "BLEU-3": 40.92,
+      "BLEU-4": 29.7,
+      "ROUGE-L": 53.45,
+      "CIDEr": 80.0,
+      "accuracy": 48.18,
+      "correct": 6550,
+      "tokens": 13595,
+      "loss": [
+        3.0471,
+        2.9532
+      ]
+    },
+    "gate_xattn": {
+      "BLEU-1": 72.09,
+      "BLEU-2": 55.19,
+      "BLEU-3": 40.18,
+      "BLEU-4": 28.96,
+      "ROUGE-L": 53.13,
+      "CIDEr": 76.66,
+      "accuracy": 48.08,
+      "correct": 6537,
+      "tokens": 13595,
+      "loss": [
+        3.0349,
+        2.9682
+      ]
+    }
+  }
+}

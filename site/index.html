@@ -173,7 +173,7 @@ nav .wrap{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;padding:12
 @media(max-width:600px){.dacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.dacts .btn{min-height:46px;justify-content:center}.ex{grid-template-columns:repeat(3,minmax(0,1fr))}.oc{padding:16px}.oc p{font-size:17px}}
 </style>
 <div class="band"><div class="wrap">
-  <div class="dhead"><div><h2>Caption a photo with both models</h2><p class="lede">Upload an image, capture from your camera, or pick a COCO test photo. The VinVL baseline and the hybrid caption it side by side.</p></div><span class="status" id="status"><i></i><span>Checking model server…</span></span></div>
+  <div class="dhead"><div><h2>Compare captions for a photo</h2><p class="lede">Upload an image, use your camera or choose a sample. The labels below identify the active captioning method.</p></div><span class="status" id="status"><i></i><span>Checking model server…</span></span></div>
   <div class="app">
     <div>
       <label class="drop" id="drop"><input type="file" id="up" accept="image/*" aria-label="Upload an image"><video id="cam" autoplay playsinline muted hidden></video><div class="hint" id="hint"><b>Drop a photo here</b><span class="small">or use the upload / camera buttons below</span></div></label>
@@ -189,9 +189,25 @@ nav .wrap{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;padding:12
       <div class="ex" id="ex"></div>
     </div>
     <div class="outs">
-      <div class="oc"><b><span>VinVL baseline</span><span id="t0"></span></b><p class="empty" id="c0">Caption appears here</p></div>
-      <div class="oc h"><b><span>Hybrid VinVL + DINOv2</span><span id="t1"></span></b><p class="empty" id="c1">Caption appears here</p></div>
+      <div class="oc h" id="detail-card" hidden>
+        <b><span>Detailed description</span><span id="detail-model">Local vision model</span></b>
+        <p id="detail-caption" aria-live="polite"></p>
+      </div>
+      <div class="oc"><b><span id="method0">First caption</span><span id="t0"></span></b><p class="empty" id="c0">Caption appears here</p></div>
+      <div class="oc h"><b><span id="method1">Second caption</span><span id="t1"></span></b><p class="empty" id="c1">Caption appears here</p></div>
+      <div class="oc" id="gateCard" hidden><b><span>BLIP + DINOv2 · gate</span><span id="t2"></span></b><p class="empty" id="c2">Caption appears here</p></div>
+      <div class="oc" id="globalCard" hidden><b><span>BLIP + DINOv2 · global token</span><span id="t3"></span></b><p class="empty" id="c3">Caption appears here</p></div>
+      <div class="oc" id="corrected-card" hidden>
+        <b>OCR-assisted caption</b>
+        <p id="corrected-caption"></p>
+      </div>
+      <p class="tags" id="photo-text" hidden></p>
       <p class="tags" id="tags"></p>
+      <p class="small">The models can misidentify small or branded objects. Use the photo text and your reference caption to check their guesses.</p>
+      <label for="upload-reference">Reference caption <span class="small">(optional)</span></label>
+      <input id="upload-reference" type="text" maxlength="500" placeholder="Describe what is in the photo">
+      <p class="small">Add your own caption to score the generated captions on the Results page.</p>
+      <a id="upload-results-link" class="btn ghost" href="#results" hidden>See upload results</a>
     </div>
   </div>
 </div></div>
@@ -213,58 +229,53 @@ nav .wrap{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;padding:12
 .ds-card p strong{color:var(--ink)}
 </style>
 <div class="band"><div class="wrap">
-  <h2>Datasets by visual category</h2>
-  <p class="lede">MS COCO is the core benchmark for training and evaluation. External datasets complement COCO across objects, people, and materials—each adding visual concepts that COCO alone misses.</p>
+  <h2>Photo collections</h2>
+  <p class="lede">We use MS COCO to train and test VinVL + DINOv2. A separate captioning experiment uses Flickr8k, which has five captions written by people for each photo. The other collections below show different kinds of details a caption can cover.</p>
 
   <div class="ds-group">
-    <h3><i style="background:var(--y)"></i>Objects &amp; scenes</h3>
+    <h3><i style="background:var(--y)"></i>Objects and everyday scenes</h3>
     <div class="ds-grid">
       <div class="ds-card core">
-        <div class="ds-top"><b>MS COCO (Karpathy)</b><span class="ds-tag">Anchor · 80 classes</span></div>
-        <p><strong>What it adds:</strong> 123k everyday scene images with 5 human-written captions each and 80 common object categories.</p>
-        <p><strong>Relation to COCO:</strong> The primary benchmark where VinVL + DINOv2 is trained, ablated, and scored (BLEU-4, METEOR, ROUGE-L, CIDEr, SPICE).</p>
+        <div class="ds-top"><b>MS COCO (Karpathy split)</b><span class="ds-tag">80 kinds of objects</span></div>
+        <p>About 123,000 photos of everyday scenes, such as people cooking, playing sports, or walking a dog. Each photo usually has five captions written by people.</p>
+        <p>We use one group of photos for training and a separate group to see how well the model describes new photos.</p>
       </div>
       <div class="ds-card">
-        <div class="ds-top"><b>Open Images</b><span class="ds-tag">~600–1,800+ classes</span></div>
-        <p><strong>What it adds:</strong> Broad object diversity (tools, instruments, rare wildlife, vehicles) with dense bounding boxes at web scale.</p>
-        <p><strong>Relation to COCO:</strong> Expands far beyond COCO's 80 classes; used in VinVL detector pre-training so rare objects are detected in COCO scenes.</p>
+        <div class="ds-top"><b>Open Images</b><span class="ds-tag">Hundreds of kinds of objects</span></div>
+        <p>A large photo collection with labels for things such as tools, musical instruments, wild animals, and vehicles.</p>
+        <p>It shows a wider range of objects than COCO.</p>
       </div>
       <div class="ds-card">
-        <div class="ds-top"><b>Objects365</b><span class="ds-tag">365 classes</span></div>
-        <p><strong>What it adds:</strong> High-density everyday object annotations (~600k+ images) with finer-grained categories and small-object coverage.</p>
-        <p><strong>Relation to COCO:</strong> Splits coarse COCO labels into specific objects and improves recall on small or occluded items in cluttered COCO images.</p>
+        <div class="ds-top"><b>Objects365</b><span class="ds-tag">365 kinds of objects</span></div>
+        <p>Photos with labels that point out everyday objects, including small items and things that are partly hidden.</p>
       </div>
       <div class="ds-card">
-        <div class="ds-top"><b>Visual Genome</b><span class="ds-tag">1,600 obj · 400 attr</span></div>
-        <p><strong>What it adds:</strong> Rich object attributes (color, state, pose) and pairwise relationships / scene graphs per region.</p>
-        <p><strong>Relation to COCO:</strong> Built partly over COCO images; supplies the attribute vocabulary that turns bare COCO boxes into descriptive VinVL tags for Oscar+.</p>
+        <div class="ds-top"><b>Visual Genome</b><span class="ds-tag">Objects and their details</span></div>
+        <p>Labels describe what objects look like and how they fit into the scene. For example, a red cup might be sitting on a table next to a plate.</p>
       </div>
     </div>
   </div>
 
   <div class="ds-group">
-    <h3><i style="background:var(--co)"></i>People &amp; actions</h3>
+    <h3><i style="background:var(--co)"></i>People and what they do</h3>
     <div class="ds-grid">
       <div class="ds-card">
-        <div class="ds-top"><b>Flickr30k</b><span class="ds-tag">~31k images</span></div>
-        <p><strong>What it adds:</strong> Human-centric photography with detailed 5-caption descriptions of people, clothing, expressions, and group actions.</p>
-        <p><strong>Relation to COCO:</strong> Complements COCO's object-focused scenes with richer social interactions and action phrasing for transfer and qualitative testing.</p>
+        <div class="ds-top"><b>Flickr30k</b><span class="ds-tag">About 31,000 photos</span></div>
+        <p>Each photo has five captions. They often describe what people are wearing, what they are doing, and how they interact with others.</p>
       </div>
     </div>
   </div>
 
   <div class="ds-group">
-    <h3><i style="background:var(--pos)"></i>Materials &amp; textures</h3>
+    <h3><i style="background:var(--pos)"></i>Patterns and materials</h3>
     <div class="ds-grid">
       <div class="ds-card">
-        <div class="ds-top"><b>DTD (Describable Textures)</b><span class="ds-tag">47 textures</span></div>
-        <p><strong>What it adds:</strong> Human-describable surface patterns such as <em>striped</em>, <em>knitted</em>, <em>cracked</em>, <em>braided</em>, and <em>woven</em>.</p>
-        <p><strong>Relation to COCO:</strong> COCO lacks texture labels; DTD aligns with DINOv2 patch features and VinVL attributes to describe how objects look and feel.</p>
+        <div class="ds-top"><b>DTD (Describable Textures)</b><span class="ds-tag">47 kinds of surfaces</span></div>
+        <p>Photos show what surfaces look like up close, such as striped cloth, woven baskets, and cracked paint.</p>
       </div>
       <div class="ds-card">
         <div class="ds-top"><b>MINC (Materials in Context)</b><span class="ds-tag">23 materials</span></div>
-        <p><strong>What it adds:</strong> In-the-wild material recognition (<em>wood</em>, <em>metal</em>, <em>glass</em>, <em>fabric</em>, <em>brick</em>, <em>stone</em>) inside full scenes.</p>
-        <p><strong>Relation to COCO:</strong> Helps disambiguate COCO objects and backgrounds by material composition when shape alone is ambiguous.</p>
+        <p>Photos show what everyday things are made of, such as wood, metal, glass, cloth, brick, and stone.</p>
       </div>
     </div>
   </div>
@@ -295,13 +306,40 @@ tr.mine td{background:color-mix(in srgb,var(--b) 9%,transparent)}
 .load{margin-top:24px}
 .load summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align-items:center;color:var(--b)}
 .load textarea{width:100%;min-height:120px;font:14px/1.4 ui-monospace,monospace;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--panel)}
+#upload-chart{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px}
+#upload-chart meter{width:100%;height:18px;accent-color:var(--b)}
+#upload-reference{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit}
 .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
 @media(max-width:900px){.res{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:7px 4px}.row{grid-template-columns:7em minmax(0,1fr) 3em}.axis{margin-left:calc(7em + 10px);margin-right:calc(3em + 10px)}}
 </style>
 <div class="band"><div class="wrap">
+  <div id="upload-results" hidden style="margin-bottom:56px">
+    <h2>Latest photo test</h2>
+    <p id="upload-summary" class="lede"></p>
+    <div id="upload-chart"></div>
+  </div>
+  <div id="vinvl-coco" hidden style="margin-bottom:56px">
+    <h2>Measured VinVL + DINOv2 results</h2>
+    <p class="lede" id="vinvl-summary"></p>
+    <p id="full-progress" class="small" role="status"></p>
+    <div class="scroll"><table id="vinvl-table"><thead></thead><tbody></tbody></table></div>
+    <img id="vinvl-graph" alt="VinVL baseline and DINOv2 hybrid on the COCO Karpathy test sample" style="width:100%;border-radius:16px;margin:20px 0">
+    <p class="small">Both models were fine-tuned from the mirrored COCO captioning checkpoint. Accuracy measures WordPiece prediction given the human prefix.</p>
+    <div class="acts"><a class="btn pri" href="/coco-experiment/comparison.png" download>Download graph</a><a class="btn" href="/coco-experiment/scores.json" download>Scores</a><a class="btn" href="/coco-experiment/captions.json" download>Captions and references</a></div>
+  </div>
+  <div id="experiment" hidden style="margin-bottom:56px">
+    <h2>Local experiment on Flickr8k</h2>
+    <p class="lede" id="summary"></p>
+    <p>BLIP supplies the image tokens and caption decoder. The three variants add DINOv2 Small features. Next-token accuracy uses the previous words from a human caption. BLEU, ROUGE-L and CIDEr compare generated captions with five references per image.</p>
+    <img src="/experiment/comparison.png" alt="Four model variants compared on next-token accuracy, BLEU-4, ROUGE-L and CIDEr" style="width:100%;border-radius:16px;margin:20px 0">
+    <div class="scroll"><table><thead><tr><th>Method</th><th>Correct tokens</th><th>Accuracy</th><th>BLEU-4</th><th>ROUGE-L</th><th>CIDEr</th></tr></thead><tbody id="measured"></tbody></table></div>
+    <img src="/experiment/analysis.png" alt="Per-image CIDEr wins, ties and losses, plus adapter training loss" style="width:100%;border-radius:16px;margin:20px 0">
+    <p class="small">One training seed and a small training sample. Results may vary on other images. These scores are separate from VinVL on COCO.</p>
+    <div class="acts"><a class="btn pri" href="/experiment/comparison.png" download>Accuracy graph</a><a class="btn" href="/experiment/analysis.png" download>Training graph</a><a class="btn" href="/experiment/paired.json" download>Paired comparisons</a><a class="btn" href="/experiment/local.json" download>Scores</a><a class="btn" href="/experiment/captions.json" download>Captions and references</a></div>
+  </div>
   <h2 id="resTitle">Results on MS COCO</h2>
-  <p class="lede">Scores on the 5,000-image COCO Karpathy test split. Higher is better on every metric.</p>
+  <p class="lede">The paper reports scores on 5,000 COCO Karpathy test images. Project runs appear separately when available.</p>
   <div class="res">
     <div><div class="scroll"><table id="tbl"><thead><tr><th>Model</th><th>BLEU-4</th><th>METEOR</th><th>ROUGE-L</th><th>CIDEr</th><th>SPICE</th></tr></thead><tbody></tbody></table></div>
       <p class="small">Paper rows: VinVL, CVPR 2021, Table 7. n/r: not reported.</p></div>
@@ -329,18 +367,18 @@ tr.mine td{background:color-mix(in srgb,var(--b) 9%,transparent)}
 </style>
 <div class="band"><div class="wrap">
   <h2>Improving image captioning with hybrid VinVL-DINOv2 feature fusion</h2>
-  <p class="lede">A computer vision research project comparing a hybrid feature-fusion model against the VinVL baseline.</p>
+  <p class="lede">The local experiment tests feature fusion with BLIP and DINOv2 on Flickr8k. The original VinVL experiment compares Oscar+ with and without DINOv2 on a COCO Karpathy sample.</p>
   <div class="pico">
     <div><b>P</b><h3>Problem</h3><p>Captioning models need better visual understanding to write accurate captions.</p></div>
     <div><b>I</b><h3>Innovation</h3><p>Fuse VinVL's object-level features with DINOv2's global image features.</p></div>
-    <div><b>C</b><h3>Comparison</h3><p>The original VinVL model, trained and tested the same way.</p></div>
-    <div><b>O</b><h3>Outcome</h3><p>Higher BLEU, METEOR, ROUGE-L, CIDEr and SPICE scores.</p></div>
+    <div><b>C</b><h3>Comparison</h3><p>Compare each fusion variant with the same caption decoder and test images.</p></div>
+    <div><b>O</b><h3>Outcome</h3><p>Measure how visual context affects caption quality and next-token accuracy.</p></div>
   </div>
   <div class="facts">
     <div><span>Author</span><b>Saran G</b></div>
     <div><span>Domain</span><b>Artificial intelligence</b></div>
     <div><span>Subdomain</span><b>Computer vision</b></div>
-    <div><span>Dataset</span><b>MS COCO, Karpathy split</b></div>
+    <div><span>Local dataset</span><b>Flickr8k</b></div>
     <div><span>Base paper</span><b><a href="https://openaccess.thecvf.com/content/CVPR2021/papers/Zhang_VinVL_Revisiting_Visual_Representations_in_Vision-Language_Models_CVPR_2021_paper.pdf">VinVL, CVPR 2021</a></b></div>
     <div><span>Also uses</span><b><a href="https://arxiv.org/abs/2304.07193">DINOv2</a>, Oscar+, PyTorch</b></div>
   </div>
@@ -437,10 +475,13 @@ function renderResults() {
       return `<td>${fmt(r[m])}${d}</td>`;
     }).join('')}</tr>`);
   }
-  if (!Object.keys(runs).length) rows.push(`<tr class="mine"><td><b>Hybrid VinVL + DINOv2</b><span>training in progress</span></td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>`);
+  if (!Object.keys(runs).length) rows.push(`<tr class="mine"><td><b>Hybrid VinVL + DINOv2</b><span>no measured run available</span></td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>`);
   $('#tbl tbody').innerHTML = rows.join('');
   const pts = PAPER.map(p => [p[2], p[3][3], false]).concat(Object.entries(runs).map(([k, r]) => [k, Number(r.CIDEr), true]).filter(p => !isNaN(p[1])));
-  const pos = v => Math.max(0, Math.min(100, (v - 120) / 25 * 100));
+  const lo = Math.min(120, ...pts.map(p => Math.floor(p[1])));
+  const hi = Math.max(145, ...pts.map(p => Math.ceil(p[1])));
+  const pos = v => (v - lo) / (hi - lo) * 100;
+  document.querySelectorAll('.dots .axis span').forEach((el,i) => el.textContent = fmt(lo + i*(hi-lo)/2));
   $('#dots').innerHTML = pts.map(([n, v, mine]) => `<div class="row"><span>${esc(n)}</span><div class="track"><span class="tline" style="left:${pos(129.3)}%"></span><span class="dot${mine ? ' mine' : ''}" style="left:${pos(v)}%"></span></div><span class="v">${fmt(v)}</span></div>`).join('');
   const h = runs.hybrid || Object.entries(runs).find(([k]) => /hyb|xattn|gate/i.test(k))?.[1];
   $('#resTitle').textContent = (base && h && !isNaN(Number(h.CIDEr)) && !isNaN(Number(base.CIDEr)))
@@ -464,6 +505,37 @@ $('#apply').addEventListener('click', () => {
 $('#clear').addEventListener('click', () => { runs = {}; try { localStorage.removeItem('vd-runs'); } catch (e) {} $('#json').value = ''; $('#msg').textContent = 'Cleared.'; renderResults(); });
 renderResults();
 
+function refreshCoco() {
+  fetch('/coco-experiment/progress.json', {cache:'no-store'}).then(r => r.ok ? r.json() : null).then(p => {
+    if (!p) return;
+    $('#full-progress').textContent = p.finished ? 'Full COCO evaluation complete.' :
+      `Full COCO run · ${p.trained.toLocaleString()} of 113,287 images checkpointed · ${p.used_gb.toFixed(2)} of 15 GB used`;
+  }).catch(() => {});
+  fetch('/coco-experiment/scores.json', {cache:'no-store'}).then(r => r.ok ? r.json() : null).then(data => {
+    if (!data) return;
+    const runs = Object.values(data.runs);
+    const metrics = ['BLEU-4', 'METEOR', 'ROUGE-L', 'CIDEr', 'SPICE'].filter(key => key in runs[0].metrics);
+    $('#vinvl-summary').textContent = `${data.dataset} · ${data.train_images.toLocaleString()} training images · ${data.test_images.toLocaleString()} test images · ${data.epochs} epochs`;
+    $('#vinvl-table thead').innerHTML = '<tr><th>Model</th><th>Accuracy</th>' + metrics.map(key => `<th>${key}</th>`).join('') + '</tr>';
+    $('#vinvl-table tbody').innerHTML = runs.map(run => '<tr><td>' + esc(run.name) + '</td><td>' + Number(run.next_token_accuracy).toFixed(2) + '%</td>' + metrics.map(key => `<td>${Number(run.metrics[key]).toFixed(2)}</td>`).join('') + '</tr>').join('');
+    const graph = '/coco-experiment/comparison.png?test=' + data.test_images;
+    if ($('#vinvl-graph').getAttribute('src') !== graph) $('#vinvl-graph').src = graph;
+    $('#vinvl-coco').hidden = false;
+  }).catch(() => {});
+}
+if (location.protocol.startsWith('http')) {
+  refreshCoco();
+  addEventListener('hashchange', () => { if (location.hash === '#results') refreshCoco(); });
+  setInterval(() => { if (location.hash === '#results') refreshCoco(); }, 60000);
+  fetch('/experiment/local.json').then(r => r.ok ? r.json() : null).then(data => {
+    if (!data) return;
+    const names = {none:'BLIP', cls_add:'+ Global token', gate:'+ Gate', gate_xattn:'+ Gate and attention'};
+    $('#summary').textContent = data.train + ' training images · ' + data.test + ' test images · ' + data.epochs + ' epochs · seed ' + data.seed;
+    $('#measured').innerHTML = Object.entries(data.runs).map(([key,r]) =>
+      `<tr><td>${esc(names[key])}</td><td>${Number(r.correct)} / ${Number(r.tokens)}</td><td>${Number(r.accuracy).toFixed(2)}%</td>${['BLEU-4','ROUGE-L','CIDEr'].map(k=>'<td>'+Number(r[k]).toFixed(2)+'</td>').join('')}</tr>`).join('');
+    $('#experiment').hidden = false;
+  }).catch(() => {});
+}
 /* ---------- demo (talks to demo/serve.py when it hosts this page) ---------- */
 const st = $('#status'), drop = $('#drop'), camEl = $('#cam'), camErr = $('#camErr');
 const upBtn = $('#upBtn'), camBtn = $('#camBtn'), snapBtn = $('#snapBtn'), camCloseBtn = $('#camCloseBtn'), clrBtn = $('#clrBtn');
@@ -471,7 +543,7 @@ let serverOnline = false, camStream = null;
 async function api(path, opt) {
   const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), opt?.timeout || 60000);
   try {
-    const r = await fetch(path, { ...opt, signal: ctl.signal });
+    const r = await fetch(path, { cache: "no-store", ...opt, signal: ctl.signal });
     if (!r.ok) {
       const txt = await r.text();
       let msg = txt.slice(0, 200) || String(r.status);
@@ -485,15 +557,124 @@ async function api(path, opt) {
   }
   finally { clearTimeout(t); }
 }
+const methods = {
+  local: ['VinVL baseline', 'VinVL + DINOv2'],
+  vinvl_coco: ['VinVL baseline', 'VinVL + DINOv2'],
+  blip_dino: ['BLIP baseline', 'BLIP + DINOv2 · gate and attention'],
+  blip: ['BLIP · unprompted', 'BLIP · detailed prompt'],
+  gemini: ['Gemini · short prompt', 'Gemini · detailed prompt'],
+  openai: ['OpenAI · short prompt', 'OpenAI · detailed prompt']
+};
+let activeMethod;
+function labels(mode) {
+  if (methods[mode]) methods[mode].forEach((name,i) => $('#method'+i).textContent = name);
+}
+let activePhoto = 0;
+let latestPhoto;
+try { latestPhoto = JSON.parse(sessionStorage.getItem('vinvl-photo-result')); } catch (e) {}
+const referenceField = $('#upload-reference');
+const captionTokens = text => text.toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
+
+function rougeL(caption, reference) {
+  const a = captionTokens(caption), b = captionTokens(reference);
+  if (!a.length || !b.length) return 0;
+  const lengths = Array(b.length + 1).fill(0);
+  for (const token of a) {
+    let diagonal = 0;
+    for (let j = 1; j <= b.length; j++) {
+      const previous = lengths[j];
+      lengths[j] = token === b[j - 1] ? diagonal + 1 : Math.max(lengths[j - 1], previous);
+      diagonal = previous;
+    }
+  }
+  const overlap = lengths[b.length];
+  return 100 * (1 + 1.2 ** 2) * overlap / (a.length + 1.2 ** 2 * b.length);
+}
+
+function renderPhoto() {
+  $('#upload-results').hidden = !latestPhoto;
+  $('#upload-results-link').hidden = !latestPhoto;
+  if (!latestPhoto) return;
+  const {reference, captions, mode, checkpoint} = latestPhoto;
+  const hasReference = captionTokens(reference).length > 0;
+  const keys = ['baseline', 'hybrid', 'gate', 'cls_add'];
+  const names = [...(methods[mode] || ['First caption', 'Second caption']), 'BLIP + DINOv2 · gate', 'BLIP + DINOv2 · global token'];
+  $('#upload-summary').textContent = [checkpoint, hasReference ?
+    'ROUGE-L measures how closely each caption matches your reference.' :
+    'Captions and generation time are ready. Add a reference in the demo to score caption quality.'].filter(Boolean).join(' · ');
+  const maxTime = Math.max(1, ...Object.values(captions).map(c => Number(c.latency_ms) || 0));
+  $('#upload-chart').innerHTML = keys.map((key, index) => {
+    const caption = captions[key];
+    if (!caption?.caption) return '';
+    const score = hasReference ? rougeL(caption.caption, reference) : null;
+    const latency = Number(caption.latency_ms);
+    const quality = score === null ? '' : `<p>ROUGE-L ${score.toFixed(1)} / 100<br><meter min="0" max="100" value="${score}" aria-label="ROUGE-L"></meter></p>`;
+    const time = Number.isFinite(latency) ? `<p>Generation time ${latency} ms<br><meter min="0" max="${maxTime}" value="${latency}" aria-label="Generation time in milliseconds"></meter></p>` : '';
+    return `<div class="oc"><h3>${esc(names[index])}</h3><p>${esc(caption.caption)}</p>${quality}${time}</div>`;
+  }).join('');
+}
+
+function savePhoto(res) {
+  latestPhoto = {...res, mode: res.mode || activeMethod, reference: referenceField.value};
+  storePhoto();
+}
+
+function storePhoto() {
+  try {
+    if (latestPhoto) sessionStorage.setItem('vinvl-photo-result', JSON.stringify(latestPhoto));
+    else sessionStorage.removeItem('vinvl-photo-result');
+  } catch (e) {}
+  renderPhoto();
+}
+
+referenceField.value = latestPhoto?.reference || '';
+referenceField.addEventListener('input', () => {
+  if (!latestPhoto) return;
+  latestPhoto.reference = referenceField.value;
+  storePhoto();
+});
+renderPhoto();
+function resetDetail() {
+  $('#detail-card').hidden = true;
+  $('#detail-caption').textContent = '';
+}
+
+async function showDetail(path, request, body) {
+  const card = $('#detail-card');
+  const caption = $('#detail-caption');
+  card.hidden = false;
+  $('#detail-model').textContent = 'Florence-2 · local';
+  caption.textContent = 'Looking at clothing, colors, and surroundings…';
+  try {
+    const detail = await api(path, {method: 'POST', body, timeout: 115000});
+    if (request !== activePhoto) return;
+    caption.textContent = detail.description;
+    $('#detail-model').textContent = detail.model + ' · local';
+  } catch (err) {
+    if (request === activePhoto) caption.textContent = err.message;
+  }
+}
+
 function setCaps(res, wait) {
+  const mode = res?.mode || activeMethod;
+  labels(mode);
+  if (res?.mode) st.querySelector('span').textContent = mode === 'vinvl_coco' ? 'VinVL models ready' : 'Models ready';
   const c = res?.captions || {};
-  ['baseline', 'hybrid'].forEach((k, i) => {
+  $('#gateCard').hidden = wait ? activeMethod !== 'blip_dino' : !c.gate?.caption;
+  $('#globalCard').hidden = wait ? activeMethod !== 'blip_dino' : !c.cls_add?.caption;
+  const corrected = wait ? '' : res?.corrected_caption || '';
+  $('#corrected-card').hidden = !corrected;
+  $('#corrected-caption').textContent = corrected;
+  const photoText = $('#photo-text');
+  photoText.hidden = !res?.photo_text?.length;
+  photoText.textContent = photoText.hidden ? '' : 'Text read from the photo: ' + res.photo_text.join(' · ');
+  ['baseline', 'hybrid', 'gate', 'cls_add'].forEach((k, i) => {
     const p = $('#c' + i);
     p.textContent = wait ? 'Writing caption…' : (c[k]?.caption || 'No caption');
     p.classList.toggle('empty', !!wait || !c[k]);
     $('#t' + i).textContent = c[k]?.latency_ms != null ? c[k].latency_ms + ' ms' : '';
   });
-  $('#tags').textContent = res?.tags ? 'Detected objects: ' + res.tags : '';
+  $('#tags').textContent = res?.tags ? 'Detector guesses: ' + res.tags : '';
 }
 function showImg(src) {
   stopCam();
@@ -544,10 +725,15 @@ function captureCam() {
 }
 async function sendFile(f) {
   if (!f) return;
+  const request = ++activePhoto;
+  resetDetail();
+  if (latestPhoto) referenceField.value = '';
+  latestPhoto = null;
+  storePhoto();
   camErr.hidden = true;
   showImg(URL.createObjectURL(f));
   if (!serverOnline && location.protocol.startsWith('http')) {
-    try { const h = await api('/health', { timeout: 3000 }); if (h && h.ok) await online(); } catch (e) {}
+    try { const h = await api('/health', { timeout: 3000 }); if (h && h.ok) await online(h); } catch (e) {}
   }
   if (!serverOnline) {
     $('#c0').textContent = $('#c1').textContent = 'Photo ready — start uvicorn demo.serve:app to generate captions.';
@@ -555,10 +741,19 @@ async function sendFile(f) {
     $('#t0').textContent = $('#t1').textContent = ''; $('#tags').textContent = '';
     return;
   }
+  if (request !== activePhoto) return;
   setCaps(null, true);
   const fd = new FormData(); fd.append('file', f);
-  try { setCaps(await api('/caption/upload', { method: 'POST', body: fd })); }
-  catch (err) { $('#c0').textContent = $('#c1').textContent = err.message; }
+  try {
+    const result = await api('/caption/upload', { method: 'POST', body: fd, timeout: 185000 });
+    if (request === activePhoto) {
+      setCaps(result);
+      savePhoto(result);
+      if (result.mode === 'vinvl_coco') showDetail('/caption/detail', request, fd);
+    }
+  } catch (err) {
+    if (request === activePhoto) for (let i = 0; i < 4; i++) $('#c'+i).textContent = err.message;
+  }
 }
 upBtn.addEventListener('click', () => $('#up').click());
 camBtn.addEventListener('click', startCam);
@@ -569,12 +764,24 @@ camCloseBtn.addEventListener('click', () => {
   if (im && im.src) im.hidden = false; else { drop.classList.remove('has'); $('#hint').hidden = false; clrBtn.hidden = true; }
 });
 clrBtn.addEventListener('click', () => {
+  activePhoto++;
+  resetDetail();
+  latestPhoto = null;
+  referenceField.value = '';
+  storePhoto();
   stopCam();
   const im = drop.querySelector('img'); if (im) im.remove();
   drop.classList.remove('has'); $('#hint').hidden = false; clrBtn.hidden = true;
-  $('#c0').textContent = $('#c1').textContent = 'Caption appears here';
+  for (let i=0; i<4; i++) {
+    $('#c'+i).textContent = 'Caption appears here';
+    $('#c'+i).classList.add('empty');
+    $('#t'+i).textContent = '';
+  }
   $('#c0').classList.add('empty'); $('#c1').classList.add('empty');
   $('#t0').textContent = $('#t1').textContent = ''; $('#tags').textContent = '';
+  $('#photo-text').hidden = true;
+  $('#corrected-card').hidden = true;
+  $('#corrected-caption').textContent = '';
 });
 $('#up').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; sendFile(f); });
 $('#camFallback').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; sendFile(f); });
@@ -586,22 +793,44 @@ function offline() {
   serverOnline = false;
   st.querySelector('span').textContent = 'Model server offline';
 }
-async function online() {
+async function online(h) {
+  activeMethod = h.mode;
+  if (latestPhoto && latestPhoto.mode !== activeMethod) {
+    latestPhoto = null;
+    referenceField.value = '';
+    storePhoto();
+  }
+  $('#gateCard').hidden = $('#globalCard').hidden = h.mode !== 'blip_dino';
+  labels(activeMethod);
   serverOnline = true;
-  st.classList.add('on'); st.querySelector('span').textContent = 'Models ready';
+  st.classList.add('on'); st.querySelector('span').textContent = h.mode === 'vinvl_coco' ? 'VinVL models ready' : 'Models ready';
   try { const r = await api('/results', { timeout: 8000 }); if (r && r.runs && Object.keys(r.runs).length) setRuns(r); } catch (e) {}
   try {
     const ex = await api('/examples?n=6');
-    $('#ex').innerHTML = ex.map(x => `<button type="button" aria-pressed="false" data-k="${esc(x.key)}" data-src="${esc(x.image)}"><img alt="COCO test photo" src="${esc(x.image)}"></button>`).join('');
+    $('#ex').innerHTML = ex.map(x => `<button type="button" aria-pressed="false" data-k="${esc(x.key)}" data-src="${esc(x.image)}"><img alt="Sample photo" src="${esc(x.image)}"></button>`).join('');
   } catch (e) {}
   $('#ex').addEventListener('click', async e => {
     const b = e.target.closest('button[data-k]'); if (!b) return;
     for (const o of document.querySelectorAll('#ex button')) o.setAttribute('aria-pressed', o === b);
+    const request = ++activePhoto;
+    resetDetail();
+    latestPhoto = null;
+    referenceField.value = '';
+    storePhoto();
     showImg(b.dataset.src); setCaps(null, true);
-    try { setCaps(await api('/caption/example/' + encodeURIComponent(b.dataset.k), { method: 'POST' })); } catch (err) { $('#c0').textContent = $('#c1').textContent = err.message; }
+    try {
+      const result = await api('/caption/example/' + encodeURIComponent(b.dataset.k), { method: 'POST', timeout: 95000 });
+      if (request === activePhoto) {
+        setCaps(result);
+        savePhoto(result);
+        if (result.mode === 'vinvl_coco') showDetail('/caption/example/' + encodeURIComponent(b.dataset.k) + '/detail', request);
+      }
+    } catch (err) {
+      if (request === activePhoto) for (let i = 0; i < 4; i++) $('#c'+i).textContent = err.message;
+    }
   });
 }
-if (location.protocol.startsWith('http')) api('/health', { timeout: 4000 }).then(h => h && h.ok ? online() : offline()).catch(offline); else offline();
+if (location.protocol.startsWith('http')) api('/health', { timeout: 4000 }).then(h => h && h.ok ? online(h) : offline()).catch(offline); else offline();
 
 /* ---------- 3D scene: a small built-in renderer on canvas 2D, no library ---------- */
 const SD = [

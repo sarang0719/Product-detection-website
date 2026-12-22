@@ -1,6 +1,6 @@
 """Small helpers that plug the hybrid fusion into microsoft/Oscar's run_captioning.py.
 
-See docs/OSCAR_PATCH.md for the exact lines to edit (about 10 lines in total).
+scripts/run_oscar.py applies these hooks to the upstream entrypoint in memory.
 """
 from __future__ import annotations
 
@@ -38,12 +38,18 @@ def wrap_model(args, oscar_model):
     import torch
 
     # when evaluating a saved hybrid checkpoint, restore the trained fusion weights
-    ckpt = getattr(args, "eval_model_dir", None) or ""
+    ckpt = (args.model_name_or_path if args.do_train else args.eval_model_dir) or ""
     path = os.path.join(ckpt, "hybrid_fusion.pt")
     if ckpt and os.path.exists(path):
         blob = torch.load(path, map_location="cpu")
-        fusion.load_state_dict(blob["state_dict"])
+        if blob["mode"] != args.fusion_mode:
+            raise ValueError("Checkpoint fusion mode mismatch")
+        if args.fusion_mode != "none":
+            fusion.load_state_dict(blob["state_dict"])
         print(f"[hybrid] loaded fusion weights from {path}")
+
+    elif args.fusion_mode != "none" and (not args.do_train or args.scst):
+        raise FileNotFoundError(path)
 
     if args.fusion_mode != "none":
         if not args.dino_h5:

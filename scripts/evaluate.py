@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+from pathlib import Path
 
 from pycocoevalcap.bleu.bleu import Bleu
 from pycocoevalcap.cider.cider import Cider
@@ -41,7 +42,7 @@ def norm_key(k) -> str:
 
 def load_refs(karpathy_json, split):
     refs = {}
-    for im in json.load(open(karpathy_json))["images"]:
+    for im in json.loads(Path(karpathy_json).read_text())["images"]:
         if im["split"] == split:
             refs[str(im["cocoid"])] = [{"caption": s["raw"]} for s in im["sentences"]]
     return refs
@@ -49,21 +50,27 @@ def load_refs(karpathy_json, split):
 
 def load_preds(path):
     preds = {}
+
+    def add(key, caption):
+        key = norm_key(key)
+        if key in preds or not isinstance(caption, str) or not caption.strip():
+            raise ValueError(f"Duplicate or empty prediction for {key}")
+        preds[key] = [{"caption": caption}]
     if path.endswith(".tsv"):
-        for line in open(path):
+        for line in Path(path).read_text().splitlines():
             key, caps = line.rstrip("\n").split("\t")
-            preds[norm_key(key)] = [{"caption": json.loads(caps)[0]["caption"]}]
+            add(key, json.loads(caps)[0]["caption"])
     else:
-        for p in json.load(open(path)):
-            preds[norm_key(p["image_id"])] = [{"caption": p["caption"]}]
+        for p in json.loads(Path(path).read_text()):
+            add(p["image_id"], p["caption"])
     return preds
 
 
 def score(refs, preds):
-    keys = [k for k in refs if k in preds]
-    missing = len(refs) - len(keys)
-    if missing:
-        print(f"  warning: {missing} test images have no prediction")
+    if not refs or refs.keys() != preds.keys():
+        raise ValueError(f"Expected a nonempty split with exactly one caption per image. "
+                         f"Missing {len(refs.keys()-preds.keys())}, extra {len(preds.keys()-refs.keys())}")
+    keys = list(refs)
     tok = PTBTokenizer()
     gts = tok.tokenize({k: refs[k] for k in keys})
     res = tok.tokenize({k: preds[k] for k in keys})
@@ -88,7 +95,7 @@ def main():
     args = ap.parse_args()
 
     refs = load_refs(args.karpathy_json, args.split)
-    results = json.load(open(args.out)) if os.path.exists(args.out) else {}
+    results = json.loads(Path(args.out).read_text()) if os.path.exists(args.out) else {}
     results["paper"] = PAPER
     results.setdefault("runs", {})
     for item in args.pred:
@@ -98,7 +105,7 @@ def main():
         print("  ", results["runs"][name])
 
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
-    json.dump(results, open(args.out, "w"), indent=2)
+    Path(args.out).write_text(json.dumps(results, indent=2))
     print(f"wrote {args.out}")
 
 

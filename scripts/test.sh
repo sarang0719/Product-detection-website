@@ -9,12 +9,13 @@ OSCAR_ROOT=${OSCAR_ROOT:-Oscar}
 DATA_DIR=${DATA_DIR:-$OSCAR_ROOT/datasets/coco_caption}
 export PYTHONPATH=${PYTHONPATH:-}:$(pwd)
 
-python $OSCAR_ROOT/oscar/run_captioning.py \
-  --do_test --do_eval --test_yaml test.yaml --data_dir "$DATA_DIR" \
+OSCAR_ROOT="$OSCAR_ROOT" python -m scripts.run_oscar \
+  --do_test --test_yaml test.yaml --data_dir "$DATA_DIR" \
   --num_beams 5 --max_gen_length 20 --per_gpu_eval_batch_size 64 \
   --fusion_mode "$MODE" --dino_h5 features/dinov2_vitb14_test.h5 \
   --eval_model_dir "$CKPT"
 
-echo "Now score with:"
-echo "  python scripts/evaluate.py --karpathy_json data/dataset_coco.json \\"
-echo "     --pred <name>=$CKPT/pred.coco_caption.test.beam5.max20.odlabels.tsv"
+NAME=${3:-$MODE}
+if [ "$NAME" = none ]; then NAME=baseline; fi
+python scripts/evaluate.py --karpathy_json "${KARPATHY_JSON:-data/dataset_coco.json}" \
+  --pred "$NAME=$CKPT/pred.$(basename "$DATA_DIR").test.beam5.max20.odlabels.tsv"

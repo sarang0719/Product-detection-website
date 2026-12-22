@@ -31,7 +31,10 @@ import base64
 import io
 import json
 import os
+from pathlib import Path
 import random
+import re
+import subprocess
 import sys
 import time
 import urllib.error
@@ -44,10 +47,10 @@ except ImportError:
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.environ.get("OSCAR_ROOT", "Oscar"))
+
 sys.path.insert(0, ROOT)
 
 
@@ -88,8 +91,23 @@ def load_model(ckpt: str):
 
 @app.on_event("startup")
 def startup():
+    STATE.clear()
     t = time.time()
     if not (os.environ.get("BASELINE_CKPT") and os.environ.get("HYBRID_CKPT")):
+        backend = os.getenv("CAPTION_BACKEND", "vinvl")
+        if backend == "vinvl":
+            from demo.coco_demo import CocoDemo
+            if CocoDemo.ready():
+                STATE.update(mode="vinvl_coco", engine=CocoDemo())
+            else:
+                STATE["mode"] = "offline"
+            return
+        if backend == "local" and os.path.isfile("output/local/gate_xattn.pt"):
+            from demo.local_demo import LocalDemo
+            from scripts.local_experiment import rows
+            STATE.update(mode="blip_dino", engine=LocalDemo(),
+                         examples={str(i): raw for i, (raw, _) in enumerate(rows("test", 6))})
+            return
         if os.environ.get("GEMINI_API_KEY"):
             STATE["mode"] = "gemini"
             STATE["model_name"] = os.environ.get("GEMINI_VISION_MODEL", "gemini-3.5-flash-lite")
@@ -104,7 +122,13 @@ def startup():
         print("demo ready in offline mode (set GEMINI_API_KEY or checkpoints to enable captioning)")
         return
 
-    from oscar.run_captioning import CaptionTSVDataset
+    sys.path.insert(0, os.environ.get("OSCAR_ROOT", "Oscar"))
+    if os.path.isdir("data/oscar_deps/transformers/pytorch_transformers"):
+        sys.path.insert(0, os.path.abspath("data/oscar_deps"))
+    from oscar import run_captioning
+    from scripts.run_oscar import load_yaml
+    run_captioning.load_from_yaml_file = load_yaml
+    CaptionTSVDataset = run_captioning.CaptionTSVDataset
     from transformers.pytorch_transformers import BertTokenizer
     from hybrid.dino_store import DinoStore
 
@@ -115,9 +139,11 @@ def startup():
         "baseline": load_model(os.environ["BASELINE_CKPT"]),
         "hybrid": load_model(os.environ["HYBRID_CKPT"]),
     }
+    if STATE["models"]["baseline"].fusion.mode != "none" or STATE["models"]["hybrid"].fusion.mode == "none":
+        raise ValueError("Expected a baseline and a trained hybrid checkpoint")
     STATE["dino"] = DinoStore(os.environ["DINO_H5"])
     ds = CaptionTSVDataset(os.environ["TEST_YAML"], tok, add_od_labels=True, is_train=False,
-                           max_img_seq_length=50, max_seq_length=70, max_seq_a_length=40)
+                           max_img_seq_length=50, max_seq_length=50, max_seq_a_length=20)
     STATE["ds"] = ds
     get_key = getattr(ds, "get_image_key", None) or (lambda i: ds[i][0])
     STATE["key2idx"] = {_norm(get_key(i)): i for i in range(len(ds))}
@@ -167,18 +193,73 @@ SITE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
 @app.get("/")
 def site():
     """The project website; its demo panel talks to this server (same origin)."""
-    return FileResponse(SITE)
+    return FileResponse(SITE, headers={"Cache-Control": "no-store"})
 
 
 @app.get("/health")
 def health():
     mode = STATE.get("mode")
+    if mode == "vinvl_coco":
+        return dict(ok=True, mode=mode, fusion_mode="gate_xattn")
+    if mode == "blip_dino":
+        return dict(ok=True, device=STATE["engine"].model.device, fusion_mode="gate_xattn", mode=mode)
     if mode == "offline":
         return {"ok": False, "device": "offline", "fusion_mode": None}
     if mode in ("gemini", "openai"):
-        return {"ok": True, "device": f"{mode}-api", "fusion_mode": STATE.get("model_name")}
-    return {"ok": bool(STATE), "device": DEVICE,
+        return {"ok": True, "mode": mode, "device": f"{mode}-api", "fusion_mode": STATE.get("model_name")}
+    return {"ok": bool(STATE), "mode": mode, "device": DEVICE,
             "fusion_mode": STATE["models"]["hybrid"].fusion.mode if "models" in STATE else None}
+
+
+@app.get("/experiment/{filename}")
+def experiment(filename: str):
+    path = os.path.join(ROOT, "results", filename)
+    if filename not in ("local.json", "captions.json", "comparison.png", "paired.json", "analysis.png") or not os.path.isfile(path):
+        raise HTTPException(404, "Experiment unavailable")
+    return FileResponse(path)
+
+
+@app.get("/coco-experiment/progress.json")
+def coco_progress():
+    project = Path(ROOT)
+    folders = [project / name / "vinvl_coco_full" for name in ("data", "output", "results")]
+    finished = all((folders[2] / name).is_file()
+                   for name in ("scores.json", "captions.json", "comparison.png"))
+    used_bytes = 0
+    for folder in folders:
+        for path in folder.rglob("*"):
+            try:
+                if path.is_file() and not path.is_symlink():
+                    used_bytes += path.stat().st_size
+            except FileNotFoundError:
+                continue
+    trained = 113287 if finished else 0
+    log = Path(os.getenv("VINVL_COCO_RUN_LOG", "/tmp/vinvl_coco_full_run.log"))
+    if log.is_file() and not finished:
+        with log.open("rb") as handle:
+            size = handle.seek(0, 2)
+            handle.seek(max(0, size - 262144))
+            tail = handle.read().decode(errors="replace")
+        counts = re.findall(r"Saved checkpoint after ([\d,]+) images", tail)
+        if counts:
+            trained = int(counts[-1].replace(",", ""))
+    return {"finished": finished, "trained": trained, "used_gb": used_bytes / 1_000_000_000}
+
+
+@app.get("/coco-experiment/{filename}")
+def coco_experiment(filename: str):
+    if filename not in ("scores.json", "captions.json", "comparison.png"):
+        raise HTTPException(404, "COCO experiment file unavailable")
+    full_root = os.path.join(ROOT, "results", "vinvl_coco_full")
+    required = ("scores.json", "captions.json", "comparison.png")
+    if all(os.path.isfile(os.path.join(full_root, name)) for name in required):
+        result_dir = full_root
+    else:
+        result_dir = os.path.join(ROOT, "results", "vinvl_coco")
+    path = os.path.join(result_dir, filename)
+    if not os.path.isfile(path):
+        raise HTTPException(404, "COCO experiment file unavailable")
+    return FileResponse(path)
 
 
 @app.get("/results")
@@ -191,6 +272,11 @@ def results():
 
 @app.get("/examples")
 def examples(n: int = 12):
+    n = max(0, min(n, 32))
+    if STATE.get("mode") == "vinvl_coco":
+        return [{"key": k, "image": f"/image/{k}"} for k in list(STATE["engine"].samples)[:n]]
+    if STATE.get("mode") == "blip_dino":
+        return [{"key": k, "image": f"/image/{k}"} for k in list(STATE["examples"])[:n]]
     if STATE.get("mode") in ("gemini", "openai", "offline"):
         return []
     keys = random.sample(list(STATE["key2idx"]), min(n, len(STATE["key2idx"])))
@@ -199,6 +285,15 @@ def examples(n: int = 12):
 
 @app.get("/image/{key}")
 def image(key: str):
+    if STATE.get("mode") == "vinvl_coco":
+        path = STATE["engine"].samples.get(key)
+        if path is None:
+            raise HTTPException(404, "unknown image")
+        return FileResponse(path)
+    if key in STATE.get("examples", {}):
+        return Response(STATE["examples"][key], media_type="image/jpeg")
+    if "paths" not in STATE:
+        raise HTTPException(404, "unknown image")
     p = STATE["paths"].get(_norm(key))
     if not p or not os.path.exists(p):
         raise HTTPException(404, "image not found")
@@ -207,6 +302,14 @@ def image(key: str):
 
 @app.post("/caption/example/{key}")
 def caption_example(key: str):
+    if STATE.get("mode") == "vinvl_coco":
+        if key not in STATE["engine"].samples:
+            raise HTTPException(404, "unknown example")
+        return coco_caption(None, key)
+    if key in STATE.get("examples", {}):
+        return STATE["engine"].caption(STATE["examples"][key])
+    if "key2idx" not in STATE:
+        raise HTTPException(404, "unknown example")
     key = _norm(key)
     if key not in STATE["key2idx"]:
         raise HTTPException(404, "unknown test image key")
@@ -341,7 +444,7 @@ def _local_blip_caption(img_bytes: bytes) -> dict | None:
         return None
 
     if "blip" not in STATE:
-        model_id = os.environ.get("BLIP_MODEL", "Salesforce/blip-image-captioning-base")
+        model_id = os.environ.get("BLIP_MODEL", "data/blip" if os.path.exists("data/blip/config.json") else "Salesforce/blip-image-captioning-base")
         proc = BlipProcessor.from_pretrained(model_id)
         mod = BlipForConditionalGeneration.from_pretrained(model_id).to("cpu").eval()
         STATE["blip"] = (proc, mod)
@@ -363,13 +466,63 @@ def _local_blip_caption(img_bytes: bytes) -> dict | None:
             "baseline": {"caption": cap_base, "latency_ms": ms},
             "hybrid": {"caption": cap_hyb, "latency_ms": ms},
         },
-        "tags": "local BLIP fallback (no API credits)",
+        "mode": "blip",
     }
+
+
+def coco_caption(raw, image_id=None):
+    try:
+        return STATE["engine"].caption(raw, image_id)
+    except subprocess.TimeoutExpired as exc:
+        raise HTTPException(504, "VinVL caption generation timed out") from exc
+    except subprocess.CalledProcessError as exc:
+        print(f"VinVL inference failed: {exc.stderr or exc}", file=sys.stderr)
+        raise HTTPException(503, "VinVL caption generation failed") from exc
+
+
+def read_upload(file):
+    from PIL import Image, UnidentifiedImageError
+    raw = file.file.read(12 * 1024 * 1024 + 1)
+    if len(raw) > 12 * 1024 * 1024:
+        raise HTTPException(413, "Image exceeds 12 MB")
+    try:
+        with Image.open(io.BytesIO(raw)) as img:
+            if img.width * img.height > 25000000:
+                raise HTTPException(413, "Image exceeds 25 megapixels")
+            img.load()
+    except (UnidentifiedImageError, OSError, ValueError, Image.DecompressionBombError):
+        raise HTTPException(400, "Invalid image")
+    return raw
+
+
+def detail_response(raw):
+    from demo.detail_caption import describe_photo
+    try:
+        return describe_photo(raw)
+    except (OSError, KeyError, ValueError) as exc:
+        print(f"Local detailed caption unavailable: {exc}", file=sys.stderr)
+        raise HTTPException(503, "Detailed description is temporarily unavailable") from exc
+
+
+@app.post("/caption/detail")
+def caption_detail(file: UploadFile = File(...)):
+    return detail_response(read_upload(file))
+
+
+@app.post("/caption/example/{key}/detail")
+def example_detail(key: str):
+    if STATE.get("mode") != "vinvl_coco" or key not in STATE["engine"].samples:
+        raise HTTPException(404, "Unknown COCO photo")
+    return detail_response(STATE["engine"].samples[key].read_bytes())
 
 
 @app.post("/caption/upload")
 def caption_upload(file: UploadFile = File(...)):
-    raw = file.file.read()
+    raw = read_upload(file)
+    if STATE.get("mode") == "vinvl_coco":
+        return coco_caption(raw)
+    if STATE.get("mode") == "blip_dino":
+        return STATE["engine"].caption(raw)
     if STATE.get("mode") == "offline":
         local = _local_blip_caption(raw)
         if local is not None:
@@ -401,7 +554,10 @@ def caption_upload(file: UploadFile = File(...)):
     from demo.live_dino import dino_features
 
     img = Image.open(io.BytesIO(raw)).convert("RGB")
-    feats, od_labels = detect(img)                      # (N, 2054) tensor, "dog frisbee grass ..."
+    try:
+        feats, od_labels = detect(img)
+    except (ImportError, KeyError, FileNotFoundError) as exc:
+        raise HTTPException(503, "Configure the VinVL detector and label map for uploads") from exc
     cls, patches = dino_features(img, device=DEVICE)    # (1, D), (1, 64, D)
     example = STATE["ds"].tensorizer.tensorize_example("", feats, text_b=od_labels)
     out = run_both(example, cls, patches)

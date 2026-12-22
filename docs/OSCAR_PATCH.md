@@ -1,75 +1,46 @@
-# Plugging the hybrid fusion into Oscar+ (VinVL)
+# Oscar integration
 
-The VinVL captioning code lives in `oscar/run_captioning.py` of
-<https://github.com/microsoft/Oscar>. You change about 10 lines there. Line numbers
-drift between commits, so search for the code shown instead.
+The shell scripts call `python -m scripts.run_oscar`. Keep the upstream
+`oscar/run_captioning.py` unmodified. The launcher inserts the fusion arguments,
+wraps the loaded model, and supplies DINOv2 features before supervised training,
+SCST and decoding. It checks the expected insertion points and stops on a mismatch.
+It also selects CPU when CUDA is unavailable, reads YAML with safe_load, and
+supports loading saved training arguments with modern PyTorch.
 
-Do the same edits once and run **both** the baseline (`--fusion_mode none`) and the
-hybrid through the same script. That makes the comparison fair.
-
-## 0. Make this repo importable
+The tested Oscar revision is `266075fef2486846bb7110fbb6232074e09e076d`.
+From the project root in an activated Python environment, run the following.
+Skip the clone and checkout when this revision is already present.
 
 ```bash
 git clone https://github.com/microsoft/Oscar.git
-cd Oscar && git submodule init && git submodule update   # transformers fork
-# from this repo:
-export PYTHONPATH=$PYTHONPATH:/path/to/vinvl-dinov2-captioning
+git -C Oscar checkout 266075fef2486846bb7110fbb6232074e09e076d
+pip install -r requirements-train.txt
+bash scripts/setup_oscar_deps.sh
+PYTHONPATH=data/oscar_deps:Oscar python -m scripts.check_oscar
+PYTHONPATH=data/oscar_deps:Oscar python -m scripts.check_oscar_cli
 ```
 
-At the top of `oscar/run_captioning.py`:
+The setup script installs the pinned legacy Transformers and COCO source trees
+under data/oscar_deps. Keep that directory off the global PYTHONPATH so the
+BLIP demo can import modern Transformers. The launcher handles this automatically.
 
-```python
-from hybrid.oscar_hooks import add_hybrid_args, wrap_model, add_dino_inputs
-```
+The first check uses a small randomly initialized Oscar model and tests
+zero-initialization, gradient flow and beam search. The second creates temporary
+TSV and HDF5 features, trains two steps and decodes a prediction after loading
+the saved checkpoint. Both checks exercise wiring only. Neither measures caption quality.
 
-## 1. Arguments — in `main()`, after the last `parser.add_argument(...)`
+## Running VinVL with real data
 
-```python
-add_hybrid_args(parser)
-args = parser.parse_args()
-```
+Follow the COCO steps in the README. Training uses train and validation HDF5
+files. Test uses the separate test HDF5 file. The hybrid checkpoint must include
+hybrid_fusion.pt and the requested mode must match. Full scoring requires Java,
+METEOR and Stanford CoreNLP resources for SPICE. Pass a unique third argument
+to scripts/test.sh for each seed to keep separate results.
 
-## 2. Wrap the model — in `main()`, right after the model is loaded
-
-Find the place where the Oscar model is built, e.g.
-`model = model_class.from_pretrained(checkpoint, config=config)`, and add the line below
-**before** `model.to(args.device)`:
-
-```python
-model = wrap_model(args, model)
-```
-
-## 3. Feed DINOv2 features — in `train()`
-
-The train loop looks like `for step, (img_keys, batch) in enumerate(train_dataloader):`
-and builds an `inputs` dict before `outputs = model(**inputs)`. Add just before that call:
-
-```python
-inputs = add_dino_inputs(inputs, img_keys, args, args.device)
-```
-
-If you use SCST (`--scst`), Oscar calls the model twice inside `scst_train_iter()`
-(greedy and sampled decoding). Add the same line before each `model(**inputs)` call
-there, and pass `img_keys` into that function.
-
-## 4. Feed DINOv2 features — in `test()`
-
-The test loop is `for step, (img_keys, batch) in tqdm(enumerate(test_dataloader)):`.
-Add the same line before `outputs = model(**inputs)`.
-
-## 5. Checkpoints
-
-`save_checkpoint()` calls `model_to_save.save_pretrained(checkpoint_dir)`.
-`HybridCaptioner.save_pretrained` writes the Oscar weights **and** `hybrid_fusion.pt`.
-When you evaluate with `--eval_model_dir`, `wrap_model` reloads `hybrid_fusion.pt`
-automatically.
-
-Oscar's evaluation path also loads the checkpoint with
-`model_class.from_pretrained(args.eval_model_dir, config=config)`. Make sure `wrap_model`
-is called after that line too.
-
-## 6. Sanity check before a long run
-
-With `--fusion_mode gate_xattn`, step-0 loss must equal the baseline's step-0 loss
-(the fusion output layer is zero-initialised). If it doesn't, the features are not
-reaching the right place.
+For the optional Oscar demo set BASELINE_CKPT, HYBRID_CKPT, TEST_YAML, DINO_H5,
+KARPATHY_JSON and COCO_ROOT. To caption uploads, install Microsoft's
+scene_graph_benchmark and its native dependencies. Set VINVL_CONFIG to
+sgg_configs/vgattr/vinvl_x152c4.yaml, VINVL_WEIGHTS to vinvl_vg_x152c4.pth and
+VINVL_LABELS to VG-SGG-dicts-vgoi6-clipped.json. The detector bridge takes
+the top 50 scored regions and appends six normalized coordinates per region.
+The native detector and full COCO training require separate verification with those assets.

@@ -5,3 +5,5 @@ output/
 features/
 data/
 Oscar/
+.DS_Store
+.venv/

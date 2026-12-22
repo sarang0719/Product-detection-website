@@ -1,0 +1,75 @@
+{
+  "images": 1000,
+  "resamples": 5000,
+  "seed": 42,
+  "baseline": "none",
+  "fixed_idf": true,
+  "comparisons": {
+    "cls_add": {
+      "CIDEr": {
+        "delta": -4.72,
+        "ci95": [
+          -8.31,
+          -1.09
+        ],
+        "higher": 473,
+        "tied": 77,
+        "lower": 450
+      },
+      "ROUGE-L": {
+        "delta": -1.65,
+        "ci95": [
+          -2.76,
+          -0.52
+        ],
+        "higher": 422,
+        "tied": 108,
+        "lower": 470
+      }
+    },
+    "gate": {
+      "CIDEr": {
+        "delta": 15.82,
+        "ci95": [
+          12.69,
+          19.06
+        ],
+        "higher": 530,
+        "tied": 187,
+        "lower": 283
+      },
+      "ROUGE-L": {
+        "delta": 3.43,
+        "ci95": [
+          2.55,
+          4.32
+        ],
+        "higher": 462,
+        "tied": 212,
+        "lower": 326
+      }
+    },
+    "gate_xattn": {
+      "CIDEr": {
+        "delta": 12.48,
+        "ci95": [
+          9.17,
+          15.76
+        ],
+        "higher": 547,
+        "tied": 145,
+        "lower": 308
+      },
+      "ROUGE-L": {
+        "delta": 3.11,
+        "ci95": [
+          2.21,
+          4.02
+        ],
+        "higher": 482,
+        "tied": 176,
+        "lower": 342
+      }
+    }
+  }
+}
